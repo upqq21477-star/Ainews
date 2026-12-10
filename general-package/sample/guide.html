@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ainews 成品樣品：教學（三步設定嚮導，假資料，可實際操作）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0e131c; background-image: linear-gradient(180deg, #131c2c 0, #0e131c 220px); background-repeat: no-repeat; color: #eef2f8; font-family: "Noto Sans TC", system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif; line-height: 1.6; }
+  a { color: #8fb8e8; }
+  button { font-family: inherit; cursor: pointer; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 16px 16px 48px; }
+  .samplebar { background: #3a2b00; border: 1px solid #f2b25c; border-radius: 12px; padding: 10px 14px; font-size: 13px; color: #f5d9a0; margin-bottom: 16px; }
+  .samplebar a { color: #f2b25c; }
+  .topnav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; font-size: 14px; }
+  .topnav .btn { background: #182233; border: 1px solid #2c3c55; color: #eef2f8; border-radius: 999px; padding: 8px 14px; text-decoration: none; }
+  h1 { font-size: 22px; margin-bottom: 4px; }
+  .sub { font-size: 13px; color: #a7b4c6; margin-bottom: 16px; }
+  .steps { display: flex; gap: 8px; margin-bottom: 20px; }
+  .step { flex: 1; text-align: center; font-size: 13px; color: #8b98ad; border-bottom: 3px solid #2c3c55; padding-bottom: 8px; }
+  .step.active { color: #f2b25c; border-color: #f2b25c; font-weight: 700; }
+  .step.done { color: #7cc47f; border-color: #7cc47f; }
+  .panel { background: #182233; border: 1px solid #2c3c55; border-radius: 16px; padding: 20px; font-size: 15px; }
+  .panel h2 { font-size: 18px; margin-bottom: 8px; }
+  .panel p { color: #c4d0e4; margin-bottom: 12px; }
+  .ok { background: #1e3524; color: #7cc47f; border-radius: 12px; padding: 12px; font-weight: 700; margin-bottom: 12px; }
+  .warn { background: #372a10; color: #f2b25c; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+  .pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill { border-radius: 999px; border: 1px solid #2c3c55; background: #1f2c42; color: #eef2f8; padding: 8px 16px; font-size: 14px; }
+  .pill.on { background: #f2b25c; color: #2a1a04; border-color: #f2b25c; font-weight: 700; }
+  .ghsteps { margin-top: 16px; }
+  .ghsteps .gs { display: flex; gap: 12px; background: #0f1830; border: 1px solid #2c3c55; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+  .ghsteps .n { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: #f2b25c; color: #2a1a04; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .ghsteps .gs b { display: block; font-size: 15px; }
+  .ghsteps .gs span { font-size: 13px; color: #a7b4c6; }
+  .srclist { margin-top: 12px; }
+  .srclist .group { font-size: 13px; color: #f2b25c; margin: 10px 0 4px; }
+  .srclist .src { display: flex; gap: 8px; align-items: flex-start; padding: 5px 0; font-size: 14px; }
+  .srclist .src input { margin-top: 4px; width: 18px; height: 18px; accent-color: #f2b25c; }
+  .srclist .src small { display: block; font-size: 12px; color: #8b98ad; }
+  .tabprev { background: #0f1830; border: 1px solid #2c3c55; border-radius: 12px; padding: 12px; margin-top: 12px; font-size: 14px; }
+  .tabprev b { color: #f2b25c; }
+  .actions { display: flex; gap: 10px; margin-top: 20px; }
+  .actions button { flex: 1; border-radius: 12px; padding: 12px; font-size: 15px; font-weight: 700; }
+  .actions .primary { background: #f2b25c; color: #2a1a04; border: none; }
+  .actions .ghost { background: #1f2c42; color: #eef2f8; border: 1px solid #2c3c55; }
+  .note { font-size: 13px; color: #8b98ad; margin-top: 12px; }
+  .done { text-align: center; padding: 12px 0; }
+  .done .big { font-size: 40px; }
+  footer { text-align: center; color: #8b98ad; font-size: 12px; margin-top: 32px; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #1f2c42; border: 1px solid #2c3c55; color: #eef2f8; border-radius: 999px; padding: 10px 18px; font-size: 14px; z-index: 60; display: none; max-width: 92vw; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="samplebar">成品樣品 · 全部假資料 · 教學頁：三步設定嚮導，點一點就知道真的教學怎麼帶著設定。點「教學」卡才開始，不會一打開就自動跳出來。</div>
+  <div class="topnav">
+    <a class="btn" href="index.html">← 回首頁</a>
+    <a class="btn" href="overview.html">去總覽 →</a>
+  </div>
+  <h1>教學：三步設定好</h1>
+  <p class="sub">第一次使用看這裡。一步只做一件事，做完自動往下一步走。</p>
+
+  <div class="steps">
+    <div class="step" id="st1">第一步<br>綁 Facebook</div>
+    <div class="step" id="st2">第二步<br>資料放哪裡</div>
+    <div class="step" id="st3">第三步<br>分頁設定</div>
+  </div>
+
+  <!-- 第一步 -->
+  <div class="panel" id="panel1">
+    <h2>第一步：偵測 Facebook 綁定</h2>
+    <div id="fbBound">
+      <div class="ok">✓ 有綁好：範例使用者（範例帳號）</div>
+      <p>已經綁好了，停一下讓你看到，等等自動跳過這一步，進第二步。</p>
+      <p class="note">範例：真的頁面這裡會偵測你自己的 Facebook 綁定狀態。有綁就自動跳過，沒綁就停在這一步，不給跳過——沒綁好，後面都做不了。</p>
+      <button class="pill" type="button" id="simUnbound">看看「還沒綁」的樣子</button>
+    </div>
+    <div id="fbUnbound" hidden>
+      <div class="warn">還沒綁定 Facebook</div>
+      <p>請先在 Muse 的連線設定裡綁定你的 Facebook 帳號，再回來繼續。帳號密碼在連線設定裡綁，不要貼在對話裡。</p>
+      <button class="pill" type="button" id="simBound">模擬綁好了</button>
+    </div>
+  </div>
+
+  <!-- 第二步 -->
+  <div class="panel" id="panel2" hidden>
+    <h2>第二步：資料放哪裡</h2>
+    <p>兩種模式功能一樣，只是存放位置不同。選好之後自動進第三步。</p>
+    <div class="pills" role="group" aria-label="資料儲存方式">
+      <button class="pill" type="button" data-storage="local">放本地（Muse 資料夾）</button>
+      <button class="pill on" type="button" data-storage="github">放 GitHub</button>
+    </div>
+    <div id="ghGuide" class="ghsteps">
+      <div class="gs"><span class="n">1</span><div><b>建立儲存庫（範例步驟）</b><span>在 GitHub 建立一個新的儲存庫，名字自己取，例如 Ainews。</span></div></div>
+      <div class="gs"><span class="n">2</span><div><b>複製儲存庫網址</b><span>把儲存庫網址複製起來，長得像 https://github.com/你的帳號/儲存庫。</span></div></div>
+      <div class="gs"><span class="n">3</span><div><b>把網址貼給你的 Muse</b><span>你的 Muse 會幫你綁定。貼網址或直接打「帳號/儲存庫」都可以，系統會自動轉成正確格式。</span></div></div>
+      <div class="gs"><span class="n">4</span><div><b>確認綁定成功</b><span>設定面板會顯示儲存庫名稱，第一次整理推上去就成功了。帳號密碼、金鑰絕對不要寫進任何文檔。</span></div></div>
+    </div>
+    <p class="note" id="storageNote">目前選的是：放 GitHub（範例）。選好之後停一下，自動進第三步。之後想換，在設定面板改就好。</p>
+  </div>
+
+  <!-- 第三步 -->
+  <div class="panel" id="panel3" hidden>
+    <h2>第三步：分頁設定</h2>
+    <p>來源是你自己 Facebook 偵測回來的名單（範例名單）。先選推薦名單，再把沒分到的勾進任何分類。</p>
+    <div class="pills">
+      <button class="pill on" type="button" id="recBtn">用推薦名單</button>
+      <button class="pill" type="button" id="selfBtn">自己選</button>
+    </div>
+    <div class="srclist" id="srcList">
+      <div class="group">社團</div>
+      <label class="src"><input type="checkbox" checked data-tab="ai"><span>☑ 範例 AI 交流社團 A<small>推薦理由：最近貼文多是 AI 工具討論 → AI 資訊</small></span></label>
+      <label class="src"><input type="checkbox" checked data-tab="ai"><span>☑ 範例 AI 交流社團 B<small>社團介紹：AI 應用交流 → AI 資訊</small></span></label>
+      <label class="src"><input type="checkbox" checked data-tab="video"><span>☑ 範例 AI 影音社團<small>推薦理由：最近貼文多是 AI 影片 → AI 影音</small></span></label>
+      <label class="src"><input type="checkbox" checked data-tab="life"><span>☑ 範例生活運用社團<small>推薦理由：生活實用分享 → 生活</small></span></label>
+      <div class="group">追蹤專頁</div>
+      <label class="src"><input type="checkbox" checked data-tab="ai"><span>☑ 範例 AI 專頁 A<small>推薦理由：過去貼文是 AI 教學 → AI 資訊</small></span></label>
+      <label class="src"><input type="checkbox" checked data-tab="ai"><span>☑ 範例 AI 專頁 B<small>推薦理由：過去貼文是 AI 工具分享 → AI 資訊</small></span></label>
+      <div class="group">其他來源</div>
+      <label class="src"><input type="checkbox" data-tab=""><span>☐ 首頁動態<small>照內容走，不固定歸某一頁</small></span></label>
+    </div>
+    <div class="tabprev" id="tabPrev"></div>
+    <div class="actions">
+      <button class="ghost" type="button" id="back2">← 回第二步</button>
+      <button class="primary" type="button" id="finishBtn">完成設定（範例）</button>
+    </div>
+    <p class="note">範例：真的教學第三步跟設定面板完全同步，分頁名稱、指示可以直接在這裡改，也能新增、刪除分頁，存檔走同一份設定。改指示會先掃實際貼文、拼一句建議問你改不改，確認後才存。</p>
+  </div>
+
+  <!-- 完成 -->
+  <div class="panel done" id="panelDone" hidden>
+    <div class="big">🎉</div>
+    <h2>設定完成（範例）</h2>
+    <p>範例：真的設定好之後，每天 00:00 抓資料、06:00 複查，08:00 前就可以在總覽看整理好的內容。</p>
+    <div class="actions">
+      <button class="primary" type="button" id="goOverview">去總覽看看（範例）</button>
+    </div>
+  </div>
+
+  <footer>成品樣品（全部假資料）· Ainews 通用版專案包 general-package/sample/guide.html</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+  var toast = document.getElementById('toast'), timer = null;
+  function showToast(msg) {
+    toast.textContent = msg; toast.style.display = 'block';
+    clearTimeout(timer); timer = setTimeout(function(){ toast.style.display = 'none'; }, 2600);
+  }
+  var step = 1, autoTimer = null;
+  function setStep(n) {
+    step = n;
+    [1,2,3].forEach(function(i){
+      document.getElementById('st' + i).classList.toggle('active', i === n);
+      document.getElementById('st' + i).classList.toggle('done', i < n);
+      document.getElementById('panel' + i).hidden = (i !== n);
+    });
+    document.getElementById('panelDone').hidden = true;
+    clearTimeout(autoTimer);
+    if (n === 1) {
+      autoTimer = setTimeout(function(){
+        if (step === 1 && !document.getElementById('fbUnbound').hidden) return;
+        setStep(2);
+      }, 1800);
+    }
+    if (n === 2) {
+      autoTimer = setTimeout(function(){ if (step === 2) setStep(3); }, 2200);
+    }
+  }
+  function updateTabPrev() {
+    var counts = { ai: 0, video: 0, life: 0 };
+    document.querySelectorAll('#srcList input[type="checkbox"]').forEach(function(c){
+      if (c.checked && c.getAttribute('data-tab')) counts[c.getAttribute('data-tab')]++;
+    });
+    document.getElementById('tabPrev').innerHTML =
+      '<b>分頁預覽（範例）：</b><br>AI 資訊：' + counts.ai + ' 個來源 · AI 影音：' + counts.video + ' 個來源 · 生活：' + counts.life + ' 個來源<br>世界大勢、搞笑照內容挑，不限來源。';
+  }
+  document.getElementById('simUnbound').addEventListener('click', function(){
+    document.getElementById('fbBound').hidden = true;
+    document.getElementById('fbUnbound').hidden = false;
+    clearTimeout(autoTimer);
+    showToast('範例：還沒綁的樣子，不給跳過。');
+  });
+  document.getElementById('simBound').addEventListener('click', function(){
+    document.getElementById('fbUnbound').hidden = true;
+    document.getElementById('fbBound').hidden = false;
+    setStep(1);
+  });
+  document.querySelectorAll('[data-storage]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[data-storage]').forEach(function(x){ x.classList.toggle('on', x === b); });
+      var v = b.getAttribute('data-storage');
+      document.getElementById('ghGuide').style.display = v === 'github' ? '' : 'none';
+      document.getElementById('storageNote').textContent = '目前選的是：' + (v === 'github' ? '放 GitHub' : '放本地（Muse 資料夾）') + '（範例）。選好之後停一下，自動進第三步。之後想換，在設定面板改就好。';
+      clearTimeout(autoTimer);
+      autoTimer = setTimeout(function(){ if (step === 2) setStep(3); }, 1500);
+    });
+  });
+  document.getElementById('recBtn').addEventListener('click', function(){
+    this.classList.add('on'); document.getElementById('selfBtn').classList.remove('on');
+    document.querySelectorAll('#srcList input[type="checkbox"]').forEach(function(c){
+      c.checked = !!c.getAttribute('data-tab');
+    });
+    updateTabPrev();
+    showToast('範例：已用推薦名單勾選。');
+  });
+  document.getElementById('selfBtn').addEventListener('click', function(){
+    this.classList.add('on'); document.getElementById('recBtn').classList.remove('on');
+    showToast('範例：自己選，勾選後分頁預覽會跟著變。');
+  });
+  document.getElementById('srcList').addEventListener('change', updateTabPrev);
+  document.getElementById('back2').addEventListener('click', function(){ setStep(2); });
+  document.getElementById('finishBtn').addEventListener('click', function(){
+    [1,2,3].forEach(function(i){
+      document.getElementById('st' + i).classList.remove('active');
+      document.getElementById('st' + i).classList.add('done');
+      document.getElementById('panel' + i).hidden = true;
+    });
+    document.getElementById('panelDone').hidden = false;
+    showToast('範例：設定完成，不會真的存檔。');
+  });
+  document.getElementById('goOverview').addEventListener('click', function(){ location.href = 'overview.html'; });
+  updateTabPrev();
+  setStep(1);
+</script>
+</body>
+</html>

@@ -3,50 +3,69 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ainews 成品樣品：總覽（假資料）</title>
+<title>Ainews 成品樣品：總覽（假資料，可實際操作）</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: #0b1220; color: #e8eef7; font-family: -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif; line-height: 1.6; }
+  body { background: #0e131c; background-image: linear-gradient(180deg, #131c2c 0, #0e131c 220px); background-repeat: no-repeat; color: #eef2f8; font-family: "Noto Sans TC", system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif; line-height: 1.6; }
   a { color: #8fb8e8; }
+  button { font-family: inherit; cursor: pointer; }
   .wrap { max-width: 720px; margin: 0 auto; padding: 16px 16px 48px; }
-  .samplebar { background: #3a2b00; border: 1px solid #f5b942; border-radius: 12px; padding: 10px 14px; font-size: 13px; color: #f5d9a0; margin-bottom: 16px; }
-  .samplebar a { color: #f5b942; }
+  .samplebar { background: #3a2b00; border: 1px solid #f2b25c; border-radius: 12px; padding: 10px 14px; font-size: 13px; color: #f5d9a0; margin-bottom: 16px; }
+  .samplebar a { color: #f2b25c; }
   .topnav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; font-size: 14px; }
-  .topnav .btn { background: #1d2b45; border: 1px solid #33415c; color: #e8eef7; border-radius: 999px; padding: 8px 14px; text-decoration: none; }
+  .topnav .btn { background: #182233; border: 1px solid #2c3c55; color: #eef2f8; border-radius: 999px; padding: 8px 14px; text-decoration: none; }
   h1 { font-size: 22px; margin-bottom: 4px; }
-  .sub { font-size: 13px; color: #aebdd4; margin-bottom: 16px; }
-  .week { background: #131d33; border: 1px solid #2b3a55; border-radius: 12px; padding: 12px 16px; font-size: 14px; margin-bottom: 20px; }
-  .week b { color: #f5b942; }
-  .week .hint { font-size: 12px; color: #8b98ad; }
-  .tabcard { display: block; background: #131d33; border: 1px solid #2b3a55; border-radius: 16px; overflow: hidden; margin-bottom: 16px; text-decoration: none; color: #e8eef7; }
+  .sub { font-size: 13px; color: #a7b4c6; margin-bottom: 16px; }
+  .refreshrow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .refreshrow .rbtn { background: #182233; border: 1px solid #2c3c55; color: #eef2f8; border-radius: 999px; padding: 6px 16px; font-size: 14px; }
+  .refreshrow .rbtn:disabled { opacity: .5; }
+  .refreshrow .rstatus { font-size: 13px; color: #a7b4c6; }
+  .week { background: #182233; border: 1px solid #2c3c55; border-radius: 16px; padding: 12px 16px; font-size: 14px; margin-bottom: 20px; }
+  .week > button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 8px; background: none; border: none; color: #eef2f8; font-size: 16px; font-weight: 700; text-align: left; padding: 0; }
+  .chev { width: 28px; height: 28px; color: #ffd21f; transition: transform .2s; flex-shrink: 0; }
+  .chev.open { transform: rotate(180deg); }
+  .week .body { margin-top: 8px; font-size: 14px; color: #a7b4c6; }
+  .tabcard { display: block; background: #182233; border: 1px solid #2c3c55; border-radius: 16px; overflow: hidden; margin-bottom: 16px; text-decoration: none; color: #eef2f8; }
   .tabcard .pic { height: 110px; display: flex; align-items: center; justify-content: center; font-size: 40px; }
   .tabcard .body { padding: 14px 16px; }
   .tabcard h2 { font-size: 18px; }
-  .tabcard h2 .count { font-size: 13px; color: #f5b942; font-weight: 400; margin-left: 8px; }
-  .tabcard .intro { font-size: 13px; color: #aebdd4; margin-top: 4px; }
+  .tabcard h2 .count { font-size: 13px; color: #f2b25c; font-weight: 400; margin-left: 8px; }
+  .tabcard .intro { font-size: 13px; color: #a7b4c6; margin-top: 4px; }
   .tabcard .sources { font-size: 13px; color: #c4d0e4; margin-top: 8px; line-height: 1.8; }
   .tabcard .sources .more { color: #8b98ad; }
+  .addtab { display: block; width: 100%; background: #182233; border: 1px dashed #2c3c55; color: #eef2f8; border-radius: 16px; padding: 14px; font-size: 15px; font-weight: 700; margin-bottom: 16px; }
   footer { text-align: center; color: #8b98ad; font-size: 12px; margin-top: 32px; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #1f2c42; border: 1px solid #2c3c55; color: #eef2f8; border-radius: 999px; padding: 10px 18px; font-size: 14px; z-index: 60; display: none; max-width: 92vw; text-align: center; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="samplebar">成品樣品 · 全部假資料 · 總覽頁：點進分頁卡才看文章，各分頁的資訊歸屬在分頁之下。</div>
+  <div class="samplebar">成品樣品 · 全部假資料 · 總覽頁：點進分頁卡才看文章，各分頁的資訊歸屬在分頁之下。卡片、分頁切換、收起／展開都可以點。</div>
   <div class="topnav">
     <a class="btn" href="index.html">← 回首頁</a>
     <a class="btn" href="settings.html">⚙ 設定</a>
   </div>
   <h1>總覽</h1>
-  <p class="sub">最近一週的整理 · 每天 06:00 複查後更新</p>
-  <div class="week">
-    <b>最近一週的整理</b> <span class="hint">（點了才展開：完整說明、更新按鈕和更新時間；更新到最新在頁首永遠看得到）</span>
-    <div style="font-size:13px;color:#c4d0e4;margin-top:6px">更新到最新：2026-12-10 06:00（範例時間）</div>
+  <p class="sub">這裡只有各分頁的入口，文章不在這裡攤開；點進一張卡，才看那個分頁的文章。</p>
+  <div class="refreshrow">
+    <button class="rbtn" id="refreshBtn" type="button">更新到最新</button>
+    <span class="rstatus" id="refreshStatus">更新到最新：2026-12-10 06:00（範例時間）</span>
   </div>
 
-  <a class="tabcard" href="tab-ai-info.html">
+  <div class="week">
+    <button type="button" id="weekBtn" aria-expanded="false">
+      <span>最近一週的整理</span>
+      <svg class="chev" id="weekChev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="body" id="weekBody" hidden>
+      2026-12-04 到 2026-12-10（範例），共 30 則，照更新日期排，最新在最前面；網頁只留一個禮拜的工作區：發文超過 7 天的貼文就不顯示（不管有沒有新回覆），超過 8 天、而且已確認備份完成（標記「已歸檔」）才會從網頁刪除（連圖片和還沒送出的決定一起清），還沒確認備份的不刪；永久紀錄（文字和原始連結，不含圖片和完整留言串）在 GitHub 分頁文檔裡；退場前一天會提醒還沒決定的貼文。14 則有附圖，其中 9 則的圖已經直接放在頁面上。
+    </div>
+  </div>
+
+  <a class="tabcard" href="tab.html?tab=all">
     <div class="pic" style="background:linear-gradient(135deg,#1d2b45,#24405e)">📰</div>
     <div class="body">
-      <h2>全部<span class="count">24 則</span></h2>
+      <h2>全部<span class="count">30 則</span></h2>
       <div class="intro">內容來自社團：全部來源的全部文章。</div>
       <div class="sources">範例 AI 交流社團 A、範例 AI 交流社團 B、範例 AI 影音社團、範例生活運用社團<br><span class="more">全部 8 個來源...</span></div>
     </div>
@@ -57,56 +76,85 @@
     <div class="body">
       <h2>AI 資訊<span class="count">14 則</span></h2>
       <div class="intro">內容來自社團：勾選的 AI 社團的全部文章。</div>
-      <div class="sources">範例 AI 交流社團 A、範例 AI 交流社團 B<br><span class="more">全部 2 個來源...</span></div>
+      <div class="sources">範例 AI 交流社團 A、範例 AI 交流社團 B、範例 AI 交流社團 C<br><span class="more">全部 4 個來源...</span></div>
     </div>
   </a>
 
-  <div class="tabcard">
+  <a class="tabcard" href="tab.html?tab=video">
     <div class="pic" style="background:linear-gradient(135deg,#3a2b4d,#4d3a5e)">🎬</div>
     <div class="body">
       <h2>AI 影音<span class="count">5 則</span></h2>
       <div class="intro">內容來自社團：勾選的影音社團的全部文章。</div>
       <div class="sources">範例 AI 影音社團<br><span class="more">全部 1 個來源...</span></div>
     </div>
-  </div>
+  </a>
 
-  <div class="tabcard">
+  <a class="tabcard" href="tab.html?tab=life">
     <div class="pic" style="background:linear-gradient(135deg,#2b4d3a,#3a5e4d)">🏠</div>
     <div class="body">
       <h2>生活<span class="count">3 則</span></h2>
       <div class="intro">內容來自社團：勾選的生活社團的全部文章。</div>
       <div class="sources">範例生活運用社團<br><span class="more">全部 1 個來源...</span></div>
     </div>
-  </div>
+  </a>
 
-  <div class="tabcard">
+  <a class="tabcard" href="tab.html?tab=world">
     <div class="pic" style="background:linear-gradient(135deg,#4d2b2b,#5e3a3a)">🌏</div>
     <div class="body">
       <h2>世界大勢<span class="count">6 則</span></h2>
       <div class="intro">內容來自篩選：所有屬於世界大勢的資訊，不限來源。</div>
       <div class="sources">挑法：所有屬於世界大勢的資訊，不限來源。</div>
     </div>
-  </div>
+  </a>
 
-  <div class="tabcard">
+  <a class="tabcard" href="tab.html?tab=funny">
     <div class="pic" style="background:linear-gradient(135deg,#4d4d2b,#5e5e3a)">😄</div>
     <div class="body">
       <h2>搞笑<span class="count">1 則</span></h2>
       <div class="intro">內容來自篩選：依好笑評分從各來源挑，分數高的往前排。</div>
       <div class="sources">挑法：依好笑評分從各來源挑，分數高的往前排。</div>
     </div>
-  </div>
+  </a>
 
-  <div class="tabcard">
+  <a class="tabcard" href="tab.html?tab=other">
     <div class="pic" style="background:linear-gradient(135deg,#2b2b2b,#3a3a3a)">📦</div>
     <div class="body">
-      <h2>其他<span class="count">0 則</span></h2>
+      <h2>其他<span class="count">1 則</span></h2>
       <div class="intro">內容來自篩選：首頁動態裡篩選後沒有歸進任何分頁的文章都放這裡。</div>
       <div class="sources">挑法：首頁動態篩選後剩下的資料。</div>
     </div>
-  </div>
+  </a>
+
+  <button class="addtab" type="button" id="addTabBtn">＋ 新增分頁</button>
 
   <footer>成品樣品（全部假資料）· Ainews 通用版專案包 general-package/sample/overview.html</footer>
 </div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+  var toast = document.getElementById('toast'), timer = null;
+  function showToast(msg) {
+    toast.textContent = msg; toast.style.display = 'block';
+    clearTimeout(timer); timer = setTimeout(function(){ toast.style.display = 'none'; }, 2600);
+  }
+  document.getElementById('weekBtn').addEventListener('click', function(){
+    var body = document.getElementById('weekBody'), open = body.hidden;
+    body.hidden = !open;
+    document.getElementById('weekChev').classList.toggle('open', open);
+    this.setAttribute('aria-expanded', String(open));
+  });
+  document.getElementById('refreshBtn').addEventListener('click', function(){
+    var btn = this, status = document.getElementById('refreshStatus');
+    btn.disabled = true; btn.textContent = '複查中…';
+    status.textContent = '正在複查（範例）：抓最新一天的社團、首頁動態和世界新聞…';
+    setTimeout(function(){
+      btn.disabled = false; btn.textContent = '更新到最新';
+      status.textContent = '更新到最新：2026-12-10 06:00（範例時間）· 範例：沒有真的去抓資料';
+      showToast('範例：已更新到最新。真的頁面這裡會真的去複查、補抓。');
+    }, 1500);
+  });
+  document.getElementById('addTabBtn').addEventListener('click', function(){
+    location.href = 'settings.html#tabs';
+  });
+</script>
 </body>
 </html>

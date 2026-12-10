@@ -3,74 +3,104 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ainews 成品樣品：首頁（假資料）</title>
+<title>Ainews 成品樣品：首頁（假資料，可實際操作）</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: #0b1220; color: #e8eef7; font-family: -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif; line-height: 1.6; }
+  body { background: #0e131c; background-image: linear-gradient(180deg, #131c2c 0, #0e131c 220px); background-repeat: no-repeat; color: #eef2f8; font-family: "Noto Sans TC", system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif; line-height: 1.6; }
   a { color: #8fb8e8; }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 16px 16px 48px; }
-  .samplebar { background: #3a2b00; border: 1px solid #f5b942; border-radius: 12px; padding: 10px 14px; font-size: 13px; color: #f5d9a0; margin-bottom: 16px; }
-  .samplebar a { color: #f5b942; }
-  .notice { background: #1a2436; border: 1px solid #33415c; border-radius: 12px; padding: 12px 16px; font-size: 14px; color: #aebdd4; margin-bottom: 16px; }
-  .notice b { color: #f5b942; }
-  header { text-align: center; margin: 8px 0 20px; }
-  header .t1 { font-size: 26px; font-weight: 800; letter-spacing: 2px; }
-  header .t2 { font-size: 14px; color: #aebdd4; margin-top: 2px; }
-  .ad { position: relative; border-radius: 16px; overflow: hidden; background: linear-gradient(135deg, #1d2b45, #3a2b4d); aspect-ratio: 32 / 17; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 16px; margin-bottom: 20px; }
+  button { font-family: inherit; cursor: pointer; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 12px 16px 48px; min-height: 100dvh; display: flex; flex-direction: column; }
+  .samplebar { background: #3a2b00; border: 1px solid #f2b25c; border-radius: 12px; padding: 10px 14px; font-size: 13px; color: #f5d9a0; margin-bottom: 12px; }
+  .samplebar a { color: #f2b25c; }
+  header { text-align: center; padding: 4px 48px 6px; }
+  header .t1 { font-size: 20px; font-weight: 900; letter-spacing: .22em; }
+  header .t2 { font-size: 12px; color: #a7b4c6; letter-spacing: .34em; margin-top: 2px; }
+  .gear { position: fixed; top: 12px; right: 12px; z-index: 30; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #2c3c55; background: #182233; color: #eef2f8; font-size: 20px; line-height: 1; }
+  .ad { position: relative; border-radius: 24px; overflow: hidden; background: linear-gradient(135deg, #1d2b45, #3a2b4d); aspect-ratio: 32 / 17; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 16px; margin-top: 6px; border: 1px solid #2c3c55; }
   .ad .hello { font-size: 22px; font-weight: 800; }
   .ad .sub { font-size: 14px; color: #cfd9ea; margin-top: 6px; }
   .ad .chips { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
   .ad .chip { background: rgba(255,255,255,.14); border-radius: 999px; padding: 4px 12px; font-size: 13px; }
+  .ad .handle { font-size: 13px; color: #ccd2e0; margin-top: 10px; }
+  .ad .hotspots { position: absolute; left: 0; right: 0; bottom: 12%; display: flex; justify-content: center; gap: 10px; }
+  .ad .hotspots button { background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35); color: #fff; border-radius: 999px; padding: 6px 14px; font-size: 13px; }
   .ad .tag { position: absolute; right: 10px; bottom: 8px; font-size: 12px; color: #8b98ad; }
-  .home-cards { display: flex; gap: 16px; margin-bottom: 24px; }
-  .home-card { flex: 1; background: #16213a; border: 1px solid #2b3a55; border-radius: 16px; padding: 20px 12px; text-align: center; text-decoration: none; color: #e8eef7; display: block; }
+  .home-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; flex: 1; }
+  .home-card { background: #182233; border: 1px solid #2c3c55; border-radius: 24px; padding: 16px 12px; text-align: center; text-decoration: none; color: #eef2f8; display: flex; flex-direction: column; min-height: 220px; }
   .home-card .icon { font-size: 34px; }
   .home-card h2 { font-size: 18px; margin: 8px 0 4px; }
-  .home-card p { font-size: 13px; color: #aebdd4; }
-  .howto { background: #131d33; border: 1px solid #2b3a55; border-radius: 16px; padding: 16px; font-size: 14px; }
+  .home-card .pic { flex: 1; display: flex; align-items: center; justify-content: center; font-size: 15px; color: #a7b4c6; background: #1f2c42; border-radius: 16px; margin: 8px 0; padding: 12px; }
+  .home-card p { font-size: 13px; color: #a7b4c6; }
+  .howto { background: #182233; border: 1px solid #2c3c55; border-radius: 16px; padding: 16px; font-size: 14px; margin-top: 16px; }
   .howto h3 { font-size: 16px; margin-bottom: 8px; }
   .howto ol { margin-left: 20px; color: #c4d0e4; }
-  footer { text-align: center; color: #8b98ad; font-size: 12px; margin-top: 32px; }
+  footer { text-align: center; color: #8b98ad; font-size: 12px; margin-top: 24px; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #1f2c42; border: 1px solid #2c3c55; color: #eef2f8; border-radius: 999px; padding: 10px 18px; font-size: 14px; z-index: 60; display: none; max-width: 92vw; text-align: center; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="samplebar">成品樣品 · 全部假資料 · 這四頁照真實 Ainews 網頁版做的靜態複本，可以點連結走走看。運行說明見 <a href="README.md">sample/README.md</a>。</div>
-  <div class="notice">⚠ 這是 <b>成品樣品</b>，裡面全部是假資料，只是讓你先看成品長什麼樣子、怎麼運行。真正的整理要等你綁定自己的臉書、第一次抓資料後才有。</div>
+  <div class="samplebar">成品樣品 · 全部假資料 · <b>可以點、真的會動</b>：這六頁照真實 Ainews 網頁版做的可操作範例，點一點就知道真的頁面長什麼樣、按鈕按了會怎樣。運行說明與對照方法見 <a href="README.md">sample/README.md</a>。</div>
+  <button class="gear" id="gearBtn" aria-label="設定">⚙</button>
   <header>
     <div class="t1">Ainews</div>
     <div class="t2">每日 Facebook AI 整理</div>
   </header>
-  <div class="ad">
+  <div class="ad" aria-label="範例創作者頻道廣告">
     <div class="hello">哈囉，我是範例創作者</div>
     <div class="sub">做影片、玩 AI，把想法變成作品</div>
-    <div class="chips"><span class="chip">影片平台</span><span class="chip">直播平台</span><span class="chip">相片平台</span><span class="chip">聊天群組</span></div>
+    <div class="chips"><span class="chip">獨立開發</span><span class="chip">遊戲直播</span><span class="chip">Unity 教學</span><span class="chip">不定期 Vlog</span></div>
+    <div class="handle">@範例頻道 · <span id="subCount">10.4萬位訂閱者</span>（範例數字，每週會更新）</div>
+    <div class="hotspots">
+      <button type="button" data-demo="範例：真的廣告這裡會連到創作者的影片頻道">影片頻道</button>
+      <button type="button" data-demo="範例：真的廣告這裡會連到創作者的直播頻道">直播</button>
+      <button type="button" data-demo="範例：真的廣告這裡會連到創作者的相片帳號">相片</button>
+      <button type="button" data-demo="範例：真的廣告這裡會連到創作者的聊天群組">聊天群組</button>
+    </div>
     <div class="tag">廣告</div>
   </div>
   <div class="home-cards">
-    <div class="home-card">
+    <a class="home-card" href="guide.html">
       <div class="icon">📖</div>
       <h2>教學</h2>
+      <div class="pic">一本打開的教學手冊，頁面上有步驟清單和勾選標記（範例圖）</div>
       <p>第一次使用看這裡</p>
-      <p style="margin-top:6px">（點了進三步設定嚮導；樣品裡不做互動嚮導）</p>
-    </div>
+    </a>
     <a class="home-card" href="overview.html">
       <div class="icon">🤖</div>
       <h2>總覽</h2>
+      <div class="pic">揮手的小幫手機器人，周圍有五個分頁圖示（範例圖）</div>
       <p>小幫手很樂意為您效勞</p>
-      <p style="margin-top:6px">（點這張進總覽 →）</p>
     </a>
   </div>
   <div class="howto">
-    <h3>怎麼走這個樣品</h3>
+    <h3>怎麼走這個樣品（點一點就知道）</h3>
     <ol>
-      <li>首頁（你在這裡）：廣告在最上面，下面教學、總覽兩張大卡，一屏放得下。</li>
-      <li>點「總覽」：看到各分頁的大圖卡選單，點進分頁才看文章。</li>
-      <li>點「AI 資訊」：看到文章卡片，點開看全文、看原文、回覆／決定，還有新的「來源履歷」和「產生分頁文檔」。</li>
-      <li>點「設定」：看設定面板長什麼樣子（右上角齒輪點開）。</li>
+      <li>首頁（你在這裡）：廣告在最上面，下面教學、總覽兩張大卡，一屏放得下。廣告上的四顆按鈕點了會提示，不會真的連出去。</li>
+      <li>點「教學」：三步設定嚮導，第一步偵測綁定、第二步選存放方式、第三步設分頁，都可以實際操作。</li>
+      <li>點「總覽」：各分頁的大圖卡選單，點進分頁才看文章；「最近一週的整理」可以收起／展開。</li>
+      <li>點「AI 資訊」：文章卡片，點開看全文、看原文、回覆／決定，留／不留、按讚留言都能點。</li>
+      <li>右上角齒輪：設定面板，五個分類預設收起，說明是黃色圓形「？」彈窗，清理分類裡有「檢查系統」按鍵。</li>
     </ol>
   </div>
   <footer>成品樣品（全部假資料）· Ainews 通用版專案包 general-package/sample/index.html</footer>
 </div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+  var toast = document.getElementById('toast'), timer = null;
+  function showToast(msg) {
+    toast.textContent = msg; toast.style.display = 'block';
+    clearTimeout(timer); timer = setTimeout(function(){ toast.style.display = 'none'; }, 2600);
+  }
+  document.querySelectorAll('[data-demo]').forEach(function(b){
+    b.addEventListener('click', function(){ showToast(b.getAttribute('data-demo')); });
+  });
+  document.getElementById('gearBtn').addEventListener('click', function(){
+    location.href = 'settings.html';
+  });
+  document.getElementById('subCount').addEventListener('click', function(){
+    showToast('範例：訂閱人數是活的純文字，可以框選複製，點了不跳轉。');
+  });
+</script>
 </body>
 </html>

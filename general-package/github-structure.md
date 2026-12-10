@@ -21,7 +21,7 @@
 │   ├── github-structure.md
 │   ├── LIMITATIONS.md
 │   ├── CHANGELOG.md
-│   └── sample/                # 成品網頁樣品（多頁靜態複本，全部假資料，見 sample/README.md）
+│   └── sample/                # 成品網頁樣品（六頁可實際操作的範例，全部假資料，見 sample/README.md）
 │
 ├── AI資訊/
 │   ├── 2026-12-10-full.md         # 未篩選版（完整版）：全部收錄
@@ -70,7 +70,7 @@ Muse 資料夾/Ainews/
 │   ├── github-structure.md
 │   ├── LIMITATIONS.md
 │   ├── CHANGELOG.md
-│   └── sample/                # 成品網頁樣品（多頁靜態複本，全部假資料，見 sample/README.md）
+│   └── sample/                # 成品網頁樣品（六頁可實際操作的範例，全部假資料，見 sample/README.md）
 │
 ├── AI資訊/
 │   ├── 2026-12-10-full.md         # 未篩選版（完整版）：全部收錄

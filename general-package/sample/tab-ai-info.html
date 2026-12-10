@@ -3,163 +3,443 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ainews 成品樣品：AI 資訊分頁（假資料）</title>
+<title>Ainews 成品樣品：AI 資訊分頁（假資料，可實際操作）</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: #0b1220; color: #e8eef7; font-family: -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif; line-height: 1.6; }
+  body { background: #0e131c; background-image: linear-gradient(180deg, #131c2c 0, #0e131c 220px); background-repeat: no-repeat; color: #eef2f8; font-family: "Noto Sans TC", system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif; line-height: 1.6; }
   a { color: #8fb8e8; }
+  button { font-family: inherit; cursor: pointer; }
   .wrap { max-width: 720px; margin: 0 auto; padding: 16px 16px 48px; }
-  .samplebar { background: #3a2b00; border: 1px solid #f5b942; border-radius: 12px; padding: 10px 14px; font-size: 13px; color: #f5d9a0; margin-bottom: 16px; }
-  .samplebar a { color: #f5b942; }
+  .samplebar { background: #3a2b00; border: 1px solid #f2b25c; border-radius: 12px; padding: 10px 14px; font-size: 13px; color: #f5d9a0; margin-bottom: 16px; }
+  .samplebar a { color: #f2b25c; }
   .topnav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; font-size: 14px; }
-  .topnav .btn { background: #1d2b45; border: 1px solid #33415c; color: #e8eef7; border-radius: 999px; padding: 8px 14px; text-decoration: none; }
+  .topnav .btn { background: #182233; border: 1px solid #2c3c55; color: #eef2f8; border-radius: 999px; padding: 8px 14px; text-decoration: none; }
   h1 { font-size: 22px; margin-bottom: 4px; }
-  .sub { font-size: 13px; color: #aebdd4; margin-bottom: 16px; }
-  .docbtn { display: block; width: 100%; background: #1d2b45; border: 1px solid #33415c; color: #e8eef7; border-radius: 10px; padding: 10px; font-size: 14px; text-align: center; margin-bottom: 12px; }
-  .docwin { background: #0f1830; border: 1px solid #33415c; border-radius: 12px; padding: 14px; margin-bottom: 20px; font-size: 14px; }
+  .sub { font-size: 13px; color: #a7b4c6; margin-bottom: 16px; }
+  .docbtn { display: block; width: 100%; background: #182233; border: 1px solid #2c3c55; color: #eef2f8; border-radius: 10px; padding: 10px; font-size: 14px; text-align: center; margin-bottom: 12px; }
+  .docwin { background: #0f1830; border: 1px solid #2c3c55; border-radius: 12px; padding: 14px; margin-bottom: 20px; font-size: 14px; }
   .docwin .tabs { display: flex; gap: 8px; margin-bottom: 10px; }
-  .docwin .tab { background: #1d2b45; border: 1px solid #33415c; border-radius: 999px; padding: 4px 12px; font-size: 13px; }
-  .docwin .tab.active { background: #f5b942; color: #1a1405; font-weight: 700; }
-  .docwin pre { background: #0b1220; border-radius: 8px; padding: 10px; font-size: 12px; color: #c4d0e4; overflow-x: auto; white-space: pre-wrap; }
-  .docwin .dl { display: inline-block; margin-top: 10px; background: #f5b942; color: #1a1405; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 700; }
+  .docwin .tab { background: #182233; border: 1px solid #2c3c55; border-radius: 999px; padding: 4px 12px; font-size: 13px; color: #eef2f8; }
+  .docwin .tab.active { background: #f2b25c; color: #2a1a04; font-weight: 700; border-color: #f2b25c; }
+  .docwin pre { background: #0e131c; border-radius: 8px; padding: 10px; font-size: 12px; color: #c4d0e4; overflow-x: auto; white-space: pre-wrap; max-height: 260px; overflow-y: auto; }
+  .docwin .dl { display: inline-block; margin-top: 10px; background: #f2b25c; color: #2a1a04; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 700; border: none; }
   .docwin .note { font-size: 12px; color: #8b98ad; margin-top: 8px; }
-  .card { background: #131d33; border: 1px solid #2b3a55; border-radius: 16px; padding: 16px; margin-bottom: 16px; }
+  .card { background: #182233; border: 1px solid #2c3c55; border-radius: 16px; padding: 16px; margin-bottom: 16px; }
   .card h3 { font-size: 17px; line-height: 1.5; }
   .card .brief { font-size: 14px; color: #c4d0e4; margin-top: 6px; }
   .card .meta { font-size: 12px; color: #8b98ad; margin-top: 8px; }
-  .badge { display: inline-block; background: #1d4d2b; color: #7ddba0; border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 700; margin-top: 8px; }
-  .card .img { margin-top: 12px; border-radius: 12px; background: linear-gradient(135deg, #24405e, #3d5a73); height: 150px; display: flex; align-items: center; justify-content: center; color: #bcd0e6; font-size: 14px; }
+  .badge { display: inline-block; background: #1e3524; color: #7cc47f; border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 700; margin-top: 8px; }
+  .retire { margin-top: 12px; background: #372a10; border-radius: 12px; padding: 12px; font-size: 15px; line-height: 1.6; }
+  .imgph { margin-top: 12px; border-radius: 12px; background: linear-gradient(135deg, #24405e, #3d5a73); height: 150px; display: flex; align-items: center; justify-content: center; color: #bcd0e6; font-size: 14px; border: none; width: 100%; }
+  .imgnote { margin-top: 12px; border-radius: 12px; background: #372a10; padding: 12px; font-size: 14px; }
+  .imgnone { margin-top: 12px; font-size: 13px; color: #a7b4c6; border-top: 1px dashed #2c3c55; padding-top: 8px; }
   .btns { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
-  .btn { background: #1d2b45; border: 1px solid #33415c; color: #e8eef7; border-radius: 10px; padding: 10px; font-size: 14px; text-align: center; }
-  .btn.primary { background: #f5b942; color: #1a1405; border-color: #f5b942; font-weight: 700; }
+  .pillbtn { display: inline-flex; align-items: center; gap: 4px; background: #0e131c; border: 1px solid #2c3c55; color: #eef2f8; border-radius: 999px; padding: 6px 14px; font-size: 15px; align-self: flex-start; }
+  .chev { width: 24px; height: 24px; color: #ffd21f; transition: transform .2s; flex-shrink: 0; }
+  .chev.open { transform: rotate(180deg); }
   .fulltext, .thread, .provenance { margin-top: 12px; font-size: 14px; background: #0f1830; border-radius: 10px; padding: 12px; }
-  .fulltext h4, .thread h4, .provenance h4 { font-size: 14px; color: #f5b942; margin: 8px 0 4px; }
+  .fulltext h4, .thread h4, .provenance h4 { font-size: 14px; color: #f2b25c; margin: 8px 0 4px; }
   .fulltext h4:first-child, .thread h4:first-child, .provenance h4:first-child { margin-top: 0; }
-  .thread .msg { margin-bottom: 8px; }
-  .thread .who { color: #f5b942; font-weight: 700; }
-  .thread .cid { font-size: 12px; color: #8b98ad; margin-left: 6px; }
+  .plainpoint { margin-bottom: 10px; }
+  .plainpoint .tag { display: inline-block; background: #372a10; color: #f2b25c; border-radius: 6px; padding: 2px 8px; font-size: 13px; font-weight: 700; margin-right: 6px; }
+  .verdicts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; font-size: 13px; }
+  .verdicts span { background: #1e3524; border-radius: 999px; padding: 4px 12px; }
+  .funnywhy { margin-top: 12px; background: #372a10; border-radius: 12px; padding: 12px; font-size: 15px; }
+  .thread .msg { margin-bottom: 10px; border-left: 2px solid #2c3c55; padding-left: 12px; }
+  .thread .who { color: #f2b25c; font-weight: 700; }
+  .thread .when { font-size: 12px; color: #8b98ad; }
+  .thread .reply { margin-top: 8px; border-left: 2px solid #372a10; padding-left: 12px; }
   .provenance .row { display: flex; gap: 8px; padding: 4px 0; border-top: 1px solid #22304a; }
   .provenance .row:first-of-type { border-top: none; }
-  .provenance .k { min-width: 96px; color: #8b98ad; font-size: 13px; }
+  .provenance .k { min-width: 96px; color: #8b98ad; font-size: 13px; flex-shrink: 0; }
   .provenance .v { color: #c4d0e4; }
   .reply { margin-top: 12px; }
-  .reply textarea { width: 100%; background: #0f1830; border: 1px solid #33415c; border-radius: 10px; color: #e8eef7; padding: 10px; font-size: 14px; min-height: 64px; resize: vertical; }
-  .keepbox { margin-top: 12px; background: #0f1830; border: 1px solid #33415c; border-radius: 10px; padding: 12px; font-size: 14px; }
-  .keepbox .row { display: flex; gap: 8px; margin-top: 10px; }
-  .keepbox .opt { flex: 1; text-align: center; background: #1d2b45; border: 1px solid #33415c; border-radius: 999px; padding: 8px; font-size: 14px; }
+  .reply .like { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 8px 16px; font-size: 15px; border: 1px solid #2c3c55; background: #1f2c42; color: #eef2f8; }
+  .reply .like.on { background: #f2b25c; color: #2a1a04; border-color: #f2b25c; font-weight: 700; }
+  .reply textarea { width: 100%; background: #0f1830; border: 1px solid #2c3c55; border-radius: 10px; color: #eef2f8; padding: 10px; font-size: 14px; min-height: 64px; resize: vertical; margin-top: 10px; font-family: inherit; }
+  .submitbtn { display: flex; width: 100%; align-items: center; justify-content: center; gap: 8px; background: #f2b25c; color: #2a1a04; border: none; border-radius: 10px; padding: 10px; font-size: 15px; font-weight: 700; margin-top: 10px; }
+  .submitbtn:disabled { opacity: .4; }
+  .submitnote { font-size: 13px; color: #8b98ad; margin-top: 6px; text-align: center; }
+  .submitok { font-size: 13px; color: #7cc47f; margin-top: 6px; text-align: center; }
+  .keepbox { margin-top: 12px; background: #0f1830; border: 1px solid #2c3c55; border-radius: 10px; padding: 12px; font-size: 14px; }
+  .keepbox .head { display: flex; align-items: center; gap: 8px; }
+  .keepbox .row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .keepbox .opt { flex: 1; text-align: center; background: #1f2c42; border: 1px solid #2c3c55; border-radius: 999px; padding: 8px; font-size: 14px; color: #eef2f8; min-width: 140px; }
+  .keepbox .opt.keep-on { background: #7cc47f; color: #122b13; font-weight: 700; border-color: #7cc47f; }
+  .keepbox .opt.drop-on { background: #eef2f8; color: #0e131c; font-weight: 700; border-color: #eef2f8; }
+  .q { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; border: none; background: #ffd21f; color: #2a1a04; font-size: 16px; font-weight: 800; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
   footer { text-align: center; color: #8b98ad; font-size: 12px; margin-top: 32px; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #1f2c42; border: 1px solid #2c3c55; color: #eef2f8; border-radius: 999px; padding: 10px 18px; font-size: 14px; z-index: 70; display: none; max-width: 92vw; text-align: center; }
+  .modal-backdrop { position: fixed; inset: 0; z-index: 50; display: none; }
+  .modal-backdrop.open { display: block; }
+  .modal-bg { position: absolute; inset: 0; background: rgba(0,0,0,.4); }
+  .modal { position: absolute; left: 50%; top: 50%; width: min(22rem, calc(100vw - 2rem)); border-radius: 16px; border: 1px solid #2c3c55; background: #182233; box-shadow: 0 12px 40px rgba(0,0,0,.35); }
+  .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid #2c3c55; padding: 12px 16px; cursor: grab; touch-action: none; }
+  .modal-head:active { cursor: grabbing; }
+  .modal-head b { font-size: 16px; }
+  .modal-x { width: 36px; height: 36px; border-radius: 50%; border: 1px solid #2c3c55; background: #0e131c; color: #eef2f8; font-size: 18px; flex-shrink: 0; }
+  .modal-body { max-height: 60dvh; overflow-y: auto; padding: 16px; font-size: 14px; line-height: 1.7; }
+  .lightbox { position: fixed; inset: 0; z-index: 50; display: none; background: rgba(0,0,0,.85); align-items: center; justify-content: center; padding: 16px; }
+  .lightbox.open { display: flex; }
+  .lightbox .box { background: linear-gradient(135deg, #24405e, #3d5a73); border-radius: 16px; width: min(640px, 94vw); height: min(420px, 70vh); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #bcd0e6; text-align: center; padding: 20px; position: relative; }
+  .lightbox .x { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); background: rgba(0,0,0,.4); color: #fff; font-size: 18px; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="samplebar">成品樣品 · 全部假資料 · AI 資訊分頁：第一則是展開的範例（全文、原文、留言串、來源履歷、回覆區都打開），下面兩則是平時收起的樣子。</div>
+  <div class="samplebar">成品樣品 · 全部假資料 · AI 資訊分頁：文章卡片全部可以點——看全文、看原文、回覆／決定、留／不留、按讚留言、產生分頁文檔都真的會動（只在這個範例裡，不會真的送到臉書）。</div>
   <div class="topnav">
     <a class="btn" href="overview.html">← 回總覽</a>
     <a class="btn" href="index.html">回首頁</a>
   </div>
   <h1>AI 資訊</h1>
-  <p class="sub">內容來自社團：範例 AI 交流社團 A、範例 AI 交流社團 B · 更新到最新：2026-12-10 06:00（範例時間）</p>
+  <p class="sub">內容來自社團：範例 AI 交流社團 A、範例 AI 交流社團 B、範例 AI 交流社團 C · 更新到最新：2026-12-10 06:00（範例時間）</p>
 
-  <div class="docbtn">📄 產生分頁文檔（v0.6 新功能）</div>
-  <div class="docwin">
-    <div class="tabs"><span class="tab active">完整版</span><span class="tab">篩選版</span></div>
-    <pre># AI 資訊 2026-12-10（完整版，範例）
-&lt;!-- 由資料庫產生：本頁 3 則，每則有固定編號 --&gt;
-
-## 範例 AI 交流社團 A
-
-### post-demo-0001｜範例貼文：AI 工具整理技巧分享
-- 來源：範例 AI 交流社團 A
-- 主張：整理技巧可以省下每天找資料的時間
-- 查證狀態：社群說法＋AI 簡評
-- 留言：23 則</pre>
-    <span class="dl">⬇ 下載完整版 md（範例）</span>
-    <p class="note">分頁文檔直接從網頁資料庫產生，不是另外寫一份；推 GitHub 的批次用同一份產出。文檔裡每則含固定編號、來源、主張、驗證依據與留言則數。</p>
+  <button class="docbtn" id="docBtn" type="button" aria-expanded="false">📄 產生分頁文檔（v0.6 新功能）</button>
+  <div class="docwin" id="docWin" hidden>
+    <div class="tabs">
+      <button class="tab active" type="button" data-doctab="full">完整版</button>
+      <button class="tab" type="button" data-doctab="filtered">篩選版</button>
+    </div>
+    <pre id="docPre"></pre>
+    <button class="dl" type="button" id="docDl">⬇ 下載完整版 md（範例）</button>
+    <p class="note">分頁文檔直接從網頁資料庫產生，不是另外寫一份；推 GitHub 的批次用同一份產出。文檔裡每則含固定編號、來源、主張、驗證依據與留言則數。完整版檔頭會註明「留言為摘要版，不是逐字全文」。</p>
   </div>
 
-  <!-- 第一則：展開 -->
-  <div class="card">
-    <h3>範例貼文：AI 工具整理技巧分享</h3>
-    <p class="brief">這是一則範例貼文，示範每篇文章先顯示一個主題、後面一句簡述，點開才看全文。</p>
-    <div class="meta">範例 AI 交流社團 A · 2026-12-10 · 128 個反應 · 23 則留言 · <a href="#">原始連結（範例）</a></div>
-    <span class="badge">✓ 已歸檔（讀回確認在 2026-12-10 分頁文檔裡）</span>
-    <div class="img">🖼 範例圖片：直接顯示在卡片上，點圖看大圖</div>
-    <div class="btns">
-      <div class="btn">看全文</div>
-      <div class="btn">看原文</div>
-      <div class="btn">回覆／決定</div>
-    </div>
-    <div class="fulltext">
-      <h4>能做什麼</h4>
-      <p>這段是白話分段的全文範例：這篇文章講的東西可以拿來做什麼。</p>
-      <h4>用在哪裡</h4>
-      <p>什麼情況下會用到，寫在這裡。</p>
-      <h4>大家的話是什麼意思</h4>
-      <p>他們說這些話代表什麼意思，寫在這裡。</p>
-      <h4>分析：正確性、合理性、可行性</h4>
-      <p>沒辦法證實的部分會標明，不會寫成好像已經確定。</p>
-    </div>
-    <div class="thread">
-      <h4>原文與留言串</h4>
-      <div class="msg"><span class="who">範例發文者：</span>分享一個我每天用的整理技巧，步驟很簡單⋯⋯（範例原文）</div>
-      <div class="msg"><span class="who">範例留言者 A：</span>請問這個方法在手機上也可以用嗎？<span class="cid">post-demo-0001#c1</span></div>
-      <div class="msg"><span class="who">範例留言者 B：</span>可以，我昨天試過，步驟一樣。<span class="cid">post-demo-0001#c1r1</span></div>
-      <div class="msg"><span class="who">範例留言者 A：</span>謝謝，我再去試試看。<span class="cid">post-demo-0001#c2</span></div>
-    </div>
-    <div class="provenance">
-      <h4>來源履歷（v0.6 新功能）</h4>
-      <div class="row"><span class="k">固定編號</span><span class="v">post-demo-0001（範例編號；真的編號是 post-&lt;臉書貼文編號&gt;）</span></div>
-      <div class="row"><span class="k">來源</span><span class="v">社團「範例 AI 交流社團 A」</span></div>
-      <div class="row"><span class="k">抓進來的日期</span><span class="v">2026-12-10 00:00</span></div>
-      <div class="row"><span class="k">執行批次</span><span class="v">2026-12-10 第 1 次刷新（範例；編號是日期＋第幾次刷新）</span></div>
-      <div class="row"><span class="k">規則版本</span><span class="v">v0.6.3</span></div>
-      <div class="row"><span class="k">分析方式</span><span class="v">AI 白話整理</span></div>
-      <div class="row"><span class="k">主要主張</span><span class="v">整理技巧可以省下每天找資料的時間</span></div>
-      <div class="row"><span class="k">查證狀態</span><span class="v">社群說法＋AI 簡評（還沒獨立查證）</span></div>
-      <div class="row"><span class="k">驗證依據</span><span class="v">留言者 B 說自己試過、步驟一樣；沒有其他來源佐證</span></div>
-    </div>
-    <div class="reply">
-      <textarea placeholder="例如：謝謝分享，這個做法很實用。（範例，不會真的送出）"></textarea>
-      <div class="btns">
-        <div class="btn primary">➤ 送出這則</div>
-      </div>
-      <p style="font-size:13px;color:#8b98ad;margin-top:8px">只送這一則，不會連其他則一起送。頁面沒有整批送出。</p>
-    </div>
-    <div class="keepbox">
-      <b>留還是不留</b>
-      <p>按「留」，這則會留下來備份成永久紀錄；按「不留」，這則不留下來，7 天後會退場刪掉。還沒想好就先不要按，之後再決定也可以。</p>
-      <div class="row">
-        <div class="opt">留（備份成永久紀錄）</div>
-        <div class="opt">不留（7 天後退場刪掉）</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 第二則：收起 -->
-  <div class="card">
-    <h3>範例貼文：新模型使用心得</h3>
-    <p class="brief">這是第二則範例貼文，平時只顯示主題和一句簡述，三個區塊都收起來。</p>
-    <div class="meta">範例 AI 交流社團 B · 2026-12-10 · 86 個反應 · 12 則留言 · 固定編號 post-demo-0002</div>
-    <div class="btns">
-      <div class="btn">看全文</div>
-      <div class="btn">看原文</div>
-      <div class="btn">回覆／決定</div>
-    </div>
-  </div>
-
-  <!-- 第三則：收起，查證狀態尚未查證 -->
-  <div class="card">
-    <h3>範例貼文：聽說有個新工具很厲害</h3>
-    <p class="brief">這是第三則範例貼文，查證狀態是「尚未查證」，點開來源履歷會老實寫還沒查證。</p>
-    <div class="meta">範例 AI 交流社團 A · 2026-12-10 · 41 個反應 · 5 則留言 · 固定編號 post-demo-0003 · 查證狀態：尚未查證</div>
-    <div class="btns">
-      <div class="btn">看全文</div>
-      <div class="btn">看原文</div>
-      <div class="btn">回覆／決定</div>
-    </div>
-  </div>
+  <div id="cards"></div>
 
   <footer>成品樣品（全部假資料）· Ainews 通用版專案包 general-package/sample/tab-ai-info.html</footer>
 </div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<div class="modal-backdrop" id="helpBackdrop">
+  <div class="modal-bg" id="helpBg"></div>
+  <div class="modal" id="helpModal" role="dialog" aria-modal="true">
+    <div class="modal-head" id="helpHead"><b id="helpTitle"></b><button class="modal-x" type="button" id="helpX" aria-label="關閉說明">✕</button></div>
+    <div class="modal-body" id="helpBody"></div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox">
+  <div class="box">
+    <button class="x" type="button" id="lightboxX" aria-label="關閉大圖">✕</button>
+    <div style="font-size:40px">🖼</div>
+    <p style="margin-top:12px">範例圖片：真的頁面這裡會直接顯示貼文附圖</p>
+    <p style="font-size:13px;margin-top:6px" id="lightboxCap"></p>
+  </div>
+</div>
+
+<script>
+var ARTICLES = [
+  {
+    id: 'post-demo-0001', title: '範例貼文：AI 工具整理技巧分享',
+    brief: '這是一則範例貼文，示範每篇文章先顯示一個主題、後面一句簡述，點開才看全文。',
+    source: '範例 AI 交流社團 A', date: '2026-12-10', reactions: 128, comments: 23,
+    image: 'owned', imageCaption: '範例附圖：整理技巧的步驟示意圖（範例圖片）',
+    imageOcr: '步驟一：先分類；步驟二：每天固定時間整理；步驟三：用不到的先收起來。',
+    plainWhat: '這段是白話分段的全文範例：這篇文章講的東西可以拿來做什麼。',
+    plainUse: '什麼情況下會用到，寫在這裡。',
+    plainMeaning: '他們說這些話代表什麼意思，寫在這裡。',
+    verdicts: { correct: '說法大致合理', reasonable: '做法可行', feasible: '每天花十分鐘就夠' },
+    commentsSummary: '大家主要在問手機上能不能用，留言者 B 說自己試過、步驟一樣。',
+    thread: [
+      { author: '範例發文者', time: '2026-12-10 09:12', text: '分享一個我每天用的整理技巧，步驟很簡單⋯⋯（範例原文）', replies: [] },
+      { author: '範例留言者 A', time: '2026-12-10 09:40', text: '請問這個方法在手機上也可以用嗎？', replies: [
+        { author: '範例留言者 B', time: '2026-12-10 10:05', text: '可以，我昨天試過，步驟一樣。' }
+      ]},
+      { author: '範例留言者 A', time: '2026-12-10 10:20', text: '謝謝，我再去試試看。', replies: [] }
+    ],
+    stableId: 'post-demo-0001', sourceKind: '社團', snapshotAt: '2026-12-10 00:00',
+    runKey: '2026-12-10 第 1 次刷新', ruleVersion: 'v0.6.3', analysisMethod: 'AI 白話整理',
+    claimText: '整理技巧可以省下每天找資料的時間', verificationStatus: 'community',
+    evidenceNote: '留言者 B 說自己試過、步驟一樣；沒有其他來源佐證',
+    archived: true, retiresTomorrow: false, hasPost: true
+  },
+  {
+    id: 'post-demo-0002', title: '範例貼文：新模型使用心得',
+    brief: '這是第二則範例貼文，查證狀態是「已查證」，明天就退場，示範退場提醒。',
+    source: '範例 AI 交流社團 B', date: '2026-12-03', reactions: 86, comments: 12,
+    image: 'none', imageCaption: '這則沒有附圖。',
+    plainWhat: '發文者試了新模型一週，寫下三個覺得好用的地方和兩個覺得卡的地方。',
+    plainUse: '在想要不要換模型的時候，可以對照自己的用法看。',
+    plainMeaning: '他不是在推銷，是在講自己的使用經驗，好的壞的都有寫。',
+    verdicts: { correct: '有對過官方說明', reasonable: '經驗可信', feasible: '照著做不難' },
+    commentsSummary: '留言多半在問實際花費和速度，有人貼了自己的測試結果。',
+    thread: [
+      { author: '範例發文者', time: '2026-12-03 15:02', text: '用了一週，整理一下心得⋯⋯（範例原文）', replies: [] },
+      { author: '範例留言者 C', time: '2026-12-03 15:30', text: '速度真的有比較快嗎？我這邊感覺差不多。', replies: [] }
+    ],
+    stableId: 'post-demo-0002', sourceKind: '社團', snapshotAt: '2026-12-03 00:00',
+    runKey: '2026-12-03 第 1 次刷新', ruleVersion: 'v0.6.3', analysisMethod: 'AI 白話整理',
+    claimText: '新模型在這三種用法上比舊模型順', verificationStatus: 'verified',
+    evidenceNote: '有對過官方說明文件',
+    archived: true, retiresTomorrow: true, hasPost: true
+  },
+  {
+    id: 'post-demo-0003', title: '範例貼文：聽說有個新工具很厲害',
+    brief: '這是第三則範例貼文，查證狀態是「尚未查證」，點開來源履歷會老實寫還沒查證。',
+    source: '範例 AI 交流社團 A', date: '2026-12-10', reactions: 41, comments: 5,
+    image: 'linked', imageCaption: '這則有附圖，圖檔還在抓進來：抓到就會直接顯示在這裡，不用再點連結。',
+    plainWhat: '發文者聽說有個新工具很厲害，來問大家有沒有人用過。',
+    plainUse: '還不知道能不能用，先看留言有沒有人真的試過。',
+    plainMeaning: '他只是在問，不是推薦；沒人背書之前不要當成已經證實。',
+    verdicts: {},
+    commentsSummary: '目前只有一個人回，說名字聽過、沒用過。',
+    thread: [
+      { author: '範例發文者', time: '2026-12-10 11:20', text: '聽朋友說有個新工具很厲害，有人用過嗎？（範例原文）', replies: [] }
+    ],
+    stableId: 'post-demo-0003', sourceKind: '社團', snapshotAt: '2026-12-10 00:00',
+    runKey: '2026-12-10 第 1 次刷新', ruleVersion: 'v0.6.3', analysisMethod: 'AI 白話整理',
+    claimText: '有個新工具很厲害（待證實）', verificationStatus: 'unverified',
+    evidenceNote: '',
+    archived: false, retiresTomorrow: false, hasPost: true
+  }
+];
+
+var HELP = {
+  keep: { title: '留／不留說明', body: '按「留」，這則會留下來備份成永久紀錄——覺得有用、以後還想看的，就按留。備份的永久紀錄只有文字和原始連結，不含圖片、不含完整留言串。按「不留」，這則就不留下來，7 天後會退場；確認備份完成後才會真的刪掉。還沒想好就先不要按，之後再決定也可以。' }
+};
+
+var decisions = {};
+ARTICLES.forEach(function(a){ decisions[a.id] = { keepStatus: 'undecided', wantLike: false, commentText: '', submitted: false }; });
+
+var toast = document.getElementById('toast'), toastTimer = null;
+function showToast(msg) {
+  toast.textContent = msg; toast.style.display = 'block';
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ toast.style.display = 'none'; }, 2600);
+}
+
+/* 說明彈窗：可拖曳（按住標題列），點旁邊空白處或右上叉叉關閉。 */
+var helpBackdrop = document.getElementById('helpBackdrop'), helpModal = document.getElementById('helpModal');
+var drag = null;
+function openHelp(key) {
+  var h = HELP[key]; if (!h) return;
+  document.getElementById('helpTitle').textContent = h.title;
+  document.getElementById('helpBody').textContent = h.body;
+  helpModal.style.transform = 'translate(-50%, -50%)';
+  helpBackdrop.classList.add('open');
+}
+function closeHelp() { helpBackdrop.classList.remove('open'); }
+document.getElementById('helpBg').addEventListener('click', closeHelp);
+document.getElementById('helpX').addEventListener('click', closeHelp);
+document.getElementById('helpHead').addEventListener('pointerdown', function(e){
+  if (e.target.closest('button')) return;
+  var r = helpModal.getBoundingClientRect();
+  drag = { px: e.clientX, py: e.clientY, ox: r.left + r.width / 2, oy: r.top + r.height / 2 };
+  e.currentTarget.setPointerCapture(e.pointerId);
+});
+document.getElementById('helpHead').addEventListener('pointermove', function(e){
+  if (!drag) return;
+  helpModal.style.transform = 'translate(' + (drag.ox + e.clientX - drag.px - window.innerWidth / 2) + 'px,' + (drag.oy + e.clientY - drag.py - window.innerHeight / 2) + 'px)';
+  helpModal.style.left = '50%'; helpModal.style.top = '50%';
+});
+['pointerup','pointercancel'].forEach(function(ev){
+  document.getElementById('helpHead').addEventListener(ev, function(){ drag = null; });
+});
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { closeHelp(); closeLightbox(); } });
+
+/* 大圖燈箱（範例圖片）。 */
+var lightbox = document.getElementById('lightbox');
+function openLightbox(cap) {
+  document.getElementById('lightboxCap').textContent = cap || '';
+  lightbox.classList.add('open');
+}
+function closeLightbox() { lightbox.classList.remove('open'); }
+document.getElementById('lightboxX').addEventListener('click', closeLightbox);
+lightbox.addEventListener('click', function(e){ if (e.target === lightbox) closeLightbox(); });
+
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function chev(open) { return '<svg class="chev' + (open ? ' open' : '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'; }
+function verifyLabel(s) {
+  return s === 'verified' ? '已查證（有對過外部證據）' : s === 'community' ? '社群說法＋AI 簡評，還沒有獨立查證' : s === 'unverified' ? '尚未查證' : '還沒記錄';
+}
+function decidedHint(id) {
+  var d = decisions[id], parts = [];
+  if (d.wantLike) parts.push('按讚');
+  if (d.commentText.trim()) parts.push('留言');
+  if (d.keepStatus === 'keep') parts.push('留');
+  if (d.keepStatus === 'drop') parts.push('不留');
+  return parts.join('、');
+}
+
+function renderCard(a) {
+  var d = decisions[a.id];
+  var threadCount = a.thread.reduce(function(n, c){ return n + 1 + c.replies.length; }, 0);
+  var threadHtml = a.thread.map(function(c, i){
+    var replies = c.replies.map(function(r){
+      return '<div class="reply"><p><span class="who">' + esc(r.author) + '</span> <span class="when">' + esc(r.time) + '（回覆）</span></p><p>' + esc(r.text) + '</p></div>';
+    }).join('');
+    return '<div class="msg"><p><span class="who">' + esc(c.author) + '</span> <span class="when">' + esc(c.time) + '</span> <span class="when">' + esc(a.stableId) + '#c' + (i + 1) + '</span></p><p>' + esc(c.text) + '</p>' + replies + '</div>';
+  }).join('');
+  var verdictHtml = '';
+  if (a.verdicts.correct || a.verdicts.reasonable || a.verdicts.feasible) {
+    verdictHtml = '<div class="verdicts">' +
+      (a.verdicts.correct ? '<span>正確性：' + esc(a.verdicts.correct) + '</span>' : '') +
+      (a.verdicts.reasonable ? '<span>合理性：' + esc(a.verdicts.reasonable) + '</span>' : '') +
+      (a.verdicts.feasible ? '<span>可行性：' + esc(a.verdicts.feasible) + '</span>' : '') + '</div>';
+  }
+  var imgHtml = '';
+  if (a.image === 'owned') {
+    imgHtml = '<button class="imgph" type="button" data-act="image" data-id="' + a.id + '">🖼 範例圖片：直接顯示在卡片上，點圖看大圖</button>';
+  } else if (a.image === 'linked') {
+    imgHtml = '<div class="imgnote"><b>這則有附圖</b><p style="margin-top:4px">' + esc(a.imageCaption) + '</p><p style="font-size:13px;color:#a7b4c6;margin-top:4px">圖上的文字收在下面「看原文」裡。</p></div>';
+  } else if (a.image === 'none') {
+    imgHtml = '<p class="imgnone">' + esc(a.imageCaption) + '</p>';
+  }
+  return '<article class="card" data-card="' + a.id + '">' +
+    '<h3>' + esc(a.title) + '</h3>' +
+    '<p class="brief">' + esc(a.brief) + '</p>' +
+    '<div class="meta">' + esc(a.source) + ' · ' + esc(a.date) + ' · ' + a.reactions + ' 個反應 · ' + a.comments + ' 則留言 · <a href="#" data-act="origlink" data-id="' + a.id + '">原始連結（範例）</a></div>' +
+    (a.archived ? '<span class="badge">✓ 已歸檔（讀回確認在 2026-12-10 分頁文檔裡）</span>' : '') +
+    (a.retiresTomorrow ? '<div class="retire"><strong>明天退場，還沒決定留或不留。</strong>這則明天就不會再顯示（發文滿 7 天先退場、再隔一天且確認備份後才從網頁刪除，永久紀錄（文字和原始連結）在 GitHub 分頁文檔裡）；要留的話，現在就在下面選「留」，決定會自動存起來。</div>' : '') +
+    imgHtml +
+    '<div class="btns">' +
+      '<button class="pillbtn" type="button" data-act="full" data-id="' + a.id + '" aria-expanded="false">看全文 ' + chev(false) + '</button>' +
+      '<div class="fulltext" data-sec="full" data-id="' + a.id + '" hidden>' +
+        '<div class="plainpoint"><span class="tag">能做什麼</span>' + esc(a.plainWhat) + '</div>' +
+        '<div class="plainpoint"><span class="tag">用在哪裡</span>' + esc(a.plainUse) + '</div>' +
+        '<div class="plainpoint"><span class="tag">大家的話是什麼意思</span>' + esc(a.plainMeaning) + '</div>' +
+        (a.funny ? '<div class="funnywhy"><strong>為什麼排在前面：</strong>' + esc(a.funny.basis) + '</div>' : '') +
+        verdictHtml +
+      '</div>' +
+      '<button class="pillbtn" type="button" data-act="orig" data-id="' + a.id + '" aria-expanded="false">看原文 ' + chev(false) + '</button>' +
+      '<div class="thread" data-sec="orig" data-id="' + a.id + '" hidden>' +
+        '<h4>原文與留言串</h4>' +
+        '<p><strong>留言與問答重點：</strong>' + esc(a.commentsSummary) + '</p>' +
+        '<p style="margin-top:8px"><strong>完整留言串（共 ' + threadCount + ' 則，照時間排，舊的在前）：</strong></p>' +
+        '<div style="margin-top:8px">' + threadHtml + '</div>' +
+        (a.imageOcr ? '<p style="margin-top:8px"><strong>圖上的文字：</strong>' + esc(a.imageOcr) + '</p>' : '') +
+        (a.imageCaption && a.image !== 'none' ? '<p style="margin-top:8px"><strong>附圖說明：</strong>' + esc(a.imageCaption) + '</p>' : '') +
+        '<p style="margin-top:8px"><a href="#" data-act="origlink" data-id="' + a.id + '">打開原始貼文（範例）</a></p>' +
+        '<div class="provenance" style="margin-top:12px">' +
+          '<h4>來源履歷（v0.6 新功能）</h4>' +
+          '<div class="row"><span class="k">固定編號</span><span class="v">' + esc(a.stableId) + '（範例編號；真的編號是 post-&lt;臉書貼文編號&gt;）</span></div>' +
+          '<div class="row"><span class="k">來源</span><span class="v">' + (a.sourceKind === '社團' ? '社團「' + esc(a.source) + '」' : esc(a.sourceKind)) + '</span></div>' +
+          '<div class="row"><span class="k">抓進來的日期</span><span class="v">' + esc(a.snapshotAt) + '</span></div>' +
+          '<div class="row"><span class="k">執行批次</span><span class="v">' + esc(a.runKey) + '（範例；編號是日期＋第幾次刷新）</span></div>' +
+          '<div class="row"><span class="k">規則版本</span><span class="v">' + esc(a.ruleVersion) + '</span></div>' +
+          '<div class="row"><span class="k">分析方式</span><span class="v">' + esc(a.analysisMethod) + '</span></div>' +
+          '<div class="row"><span class="k">主要主張</span><span class="v">' + esc(a.claimText) + '</span></div>' +
+          '<div class="row"><span class="k">查證狀態</span><span class="v">' + verifyLabel(a.verificationStatus) + (a.evidenceNote ? '・依據：' + esc(a.evidenceNote) : '') + '</span></div>' +
+        '</div>' +
+      '</div>' +
+      '<button class="pillbtn" type="button" data-act="reply" data-id="' + a.id + '" aria-expanded="false"><span data-hint="' + a.id + '">回覆／決定' + (decidedHint(a.id) ? '（已選：' + decidedHint(a.id) + '）' : '') + '</span> ' + chev(false) + '</button>' +
+      '<div class="reply" data-sec="reply" data-id="' + a.id + '" hidden>' +
+        (a.hasPost ?
+          '<button class="like' + (d.wantLike ? ' on' : '') + '" type="button" data-act="like" data-id="' + a.id + '">' + (d.wantLike ? '♥ 已選：送出後在臉書按讚' : '♡ 在臉書按讚') + '</button>' +
+          '<textarea data-comment="' + a.id + '" rows="2" placeholder="例如：謝謝分享，這個做法很實用。">' + esc(d.commentText) + '</textarea>'
+          : '<p style="font-size:14px;color:#a7b4c6">這則是新聞整理，沒有臉書貼文可以按讚或留言，只能在下面選留或不留。</p>') +
+        '<button class="submitbtn" type="button" data-act="submit" data-id="' + a.id + '"' + (decidedHint(a.id) ? '' : ' disabled') + '>➤ 送出這則</button>' +
+        '<p class="submitnote">只送這一則（包含選好的按讚、留言和留／不留），不會連其他則一起送。</p>' +
+        (d.submitted ? '<p class="submitok">已送出（範例）：按讚＋留言已記錄，不會真的送到臉書。設定面板「系統狀態」會看到這一筆（範例）。</p>' : '') +
+        '<div class="keepbox"><div class="head"><b>留還是不留</b><button class="q" type="button" data-help="keep" aria-label="留／不留說明">?</button></div>' +
+        '<div class="row">' +
+          '<button class="opt' + (d.keepStatus === 'keep' ? ' keep-on' : '') + '" type="button" data-act="keep" data-id="' + a.id + '">留（備份成永久紀錄）</button>' +
+          '<button class="opt' + (d.keepStatus === 'drop' ? ' drop-on' : '') + '" type="button" data-act="drop" data-id="' + a.id + '">不留（7 天後退場刪掉）</button>' +
+        '</div></div>' +
+      '</div>' +
+    '</div>' +
+  '</article>';
+}
+
+function renderAll() {
+  document.getElementById('cards').innerHTML = ARTICLES.map(renderCard).join('');
+}
+renderAll();
+
+document.getElementById('cards').addEventListener('click', function(e){
+  var q = e.target.closest('[data-help]');
+  if (q) { openHelp(q.getAttribute('data-help')); return; }
+  var link = e.target.closest('[data-act="origlink"]');
+  if (link) { e.preventDefault(); showToast('範例：原始連結不會真的連出去。真的頁面這裡會打開臉書原始貼文。'); return; }
+  var img = e.target.closest('[data-act="image"]');
+  if (img) {
+    var a = ARTICLES.find(function(x){ return x.id === img.getAttribute('data-id'); });
+    openLightbox(a ? a.imageCaption : '');
+    return;
+  }
+  var btn = e.target.closest('[data-act]');
+  if (!btn) return;
+  var id = btn.getAttribute('data-id'), act = btn.getAttribute('data-act');
+  var d = decisions[id];
+  var card = document.querySelector('[data-card="' + id + '"]');
+  if (act === 'full' || act === 'orig' || act === 'reply') {
+    var sec = card.querySelector('[data-sec="' + act + '"]');
+    var open = sec.hidden;
+    sec.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    var label = act === 'full' ? (open ? '收起全文' : '看全文') : act === 'orig' ? (open ? '收起原文' : '看原文') : (open ? '收起回覆' : '回覆／決定');
+    var hintSpan = btn.querySelector('[data-hint]');
+    if (act === 'reply' && hintSpan) {
+      hintSpan.textContent = label + (decidedHint(id) ? '（已選：' + decidedHint(id) + '）' : '');
+    } else {
+      btn.childNodes[0].textContent = label + ' ';
+    }
+    var c = btn.querySelector('.chev'); if (c) c.classList.toggle('open', open);
+  } else if (act === 'like') {
+    d.wantLike = !d.wantLike; renderAll(); syncReplyOpen(id);
+  } else if (act === 'keep' || act === 'drop') {
+    var v = act === 'keep' ? 'keep' : 'drop';
+    d.keepStatus = (d.keepStatus === v) ? 'undecided' : v; renderAll(); syncReplyOpen(id);
+  } else if (act === 'submit') {
+    if (!decidedHint(id)) return;
+    d.submitted = true; renderAll(); syncReplyOpen(id);
+    showToast('範例：已送出這則的決定（按讚／留言／留不留），不會真的送到臉書。');
+  }
+});
+function syncReplyOpen(id) {
+  var card = document.querySelector('[data-card="' + id + '"]');
+  if (!card) return;
+  var sec = card.querySelector('[data-sec="reply"]');
+  if (sec) sec.hidden = false;
+  var btn = card.querySelector('[data-act="reply"]');
+  if (btn) { btn.setAttribute('aria-expanded', 'true'); var c = btn.querySelector('.chev'); if (c) c.classList.add('open'); }
+}
+document.getElementById('cards').addEventListener('input', function(e){
+  var ta = e.target.closest('[data-comment]');
+  if (!ta) return;
+  var id = ta.getAttribute('data-comment');
+  decisions[id].commentText = ta.value;
+  var card = document.querySelector('[data-card="' + id + '"]');
+  var hintSpan = card.querySelector('[data-hint]');
+  if (hintSpan) hintSpan.textContent = '回覆／決定' + (decidedHint(id) ? '（已選：' + decidedHint(id) + '）' : '');
+  var submit = card.querySelector('[data-act="submit"]');
+  if (submit) submit.disabled = !decidedHint(id);
+});
+
+/* 產生分頁文檔：完整版／篩選版切換＋下載。 */
+var DOCS = {
+  full: '# AI 資訊 2026-12-10（完整版，範例）\n<!-- 由資料庫產生：本頁 3 則，每則有固定編號 -->\n<!-- 留言為摘要版，不是逐字全文 -->\n\n## 範例 AI 交流社團 A\n\n### post-demo-0001｜範例貼文：AI 工具整理技巧分享\n- 來源：範例 AI 交流社團 A\n- 主張：整理技巧可以省下每天找資料的時間\n- 查證狀態：社群說法＋AI 簡評\n- 留言：23 則\n\n### post-demo-0003｜範例貼文：聽說有個新工具很厲害\n- 來源：範例 AI 交流社團 A\n- 主張：有個新工具很厲害（待證實）\n- 查證狀態：尚未查證\n- 留言：5 則\n\n## 範例 AI 交流社團 B\n\n### post-demo-0002｜範例貼文：新模型使用心得\n- 來源：範例 AI 交流社團 B\n- 主張：新模型在這三種用法上比舊模型順\n- 查證狀態：已查證\n- 留言：12 則\n',
+  filtered: '# AI 資訊 2026-12-10（篩選版，範例）\n<!-- 依分頁指示篩選：AI 相關討論、議題、工具、方法 -->\n\n## 範例 AI 交流社團 A\n\n### post-demo-0001｜範例貼文：AI 工具整理技巧分享\n- 主張：整理技巧可以省下每天找資料的時間\n- 查證狀態：社群說法＋AI 簡評\n\n## 範例 AI 交流社團 B\n\n### post-demo-0002｜範例貼文：新模型使用心得\n- 主張：新模型在這三種用法上比舊模型順\n- 查證狀態：已查證\n'
+};
+var docMode = 'full';
+function renderDoc() {
+  document.getElementById('docPre').textContent = DOCS[docMode];
+  document.getElementById('docDl').textContent = docMode === 'full' ? '⬇ 下載完整版 md（範例）' : '⬇ 下載篩選版 md（範例）';
+  document.querySelectorAll('[data-doctab]').forEach(function(t){
+    t.classList.toggle('active', t.getAttribute('data-doctab') === docMode);
+  });
+}
+document.getElementById('docBtn').addEventListener('click', function(){
+  var win = document.getElementById('docWin');
+  var open = win.hidden;
+  win.hidden = !open;
+  this.setAttribute('aria-expanded', String(open));
+  if (open) renderDoc();
+});
+document.querySelectorAll('[data-doctab]').forEach(function(t){
+  t.addEventListener('click', function(){ docMode = t.getAttribute('data-doctab'); renderDoc(); });
+});
+document.getElementById('docDl').addEventListener('click', function(){
+  var blob = new Blob([DOCS[docMode]], { type: 'text/markdown;charset=utf-8' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'AI資訊-2026-12-10-' + (docMode === 'full' ? 'full' : 'filtered') + '-範例.md';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+  showToast('範例：已下載分頁文檔（假資料）。');
+});
+</script>
 </body>
 </html>

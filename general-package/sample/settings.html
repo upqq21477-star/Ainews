@@ -3,107 +3,605 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ainews 成品樣品：設定面板（假資料）</title>
+<title>Ainews 成品樣品：設定面板（假資料，可實際操作）</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: #0b1220; color: #e8eef7; font-family: -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif; line-height: 1.6; }
+  body { background: #0e131c; background-image: linear-gradient(180deg, #131c2c 0, #0e131c 220px); background-repeat: no-repeat; color: #eef2f8; font-family: "Noto Sans TC", system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif; line-height: 1.6; }
   a { color: #8fb8e8; }
+  button { font-family: inherit; cursor: pointer; }
   .wrap { max-width: 720px; margin: 0 auto; padding: 16px 16px 48px; }
-  .samplebar { background: #3a2b00; border: 1px solid #f5b942; border-radius: 12px; padding: 10px 14px; font-size: 13px; color: #f5d9a0; margin-bottom: 16px; }
-  .samplebar a { color: #f5b942; }
+  .samplebar { background: #3a2b00; border: 1px solid #f2b25c; border-radius: 12px; padding: 10px 14px; font-size: 13px; color: #f5d9a0; margin-bottom: 16px; }
+  .samplebar a { color: #f2b25c; }
   .topnav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; font-size: 14px; }
-  .topnav .btn { background: #1d2b45; border: 1px solid #33415c; color: #e8eef7; border-radius: 999px; padding: 8px 14px; text-decoration: none; }
+  .topnav .btn { background: #182233; border: 1px solid #2c3c55; color: #eef2f8; border-radius: 999px; padding: 8px 14px; text-decoration: none; }
+  .title-row { display: flex; align-items: center; gap: 8px; }
   h1 { font-size: 22px; margin-bottom: 4px; }
-  .sub { font-size: 13px; color: #aebdd4; margin-bottom: 16px; }
-  .cat { background: #131d33; border: 1px solid #2b3a55; border-radius: 16px; padding: 16px; margin-bottom: 16px; font-size: 14px; }
-  .cat h2 { font-size: 16px; margin-bottom: 8px; }
-  .cat h2 .state { font-size: 12px; color: #8b98ad; font-weight: 400; margin-left: 8px; }
-  .row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid #22304a; color: #c4d0e4; }
-  .row .val { color: #8b98ad; text-align: right; }
-  .helpnote { margin-top: 8px; font-size: 13px; color: #8b98ad; }
-  .helpnote b { color: #c4d0e4; }
-  .helpnote .body { margin-top: 4px; color: #aebdd4; }
-  .tabcard { margin-top: 12px; background: #0f1830; border: 1px solid #33415c; border-radius: 12px; padding: 12px; }
-  .tabcard label { font-size: 13px; color: #8b98ad; display: block; margin-bottom: 4px; }
-  .tabcard input[type="text"], .tabcard textarea { width: 100%; background: #131d33; border: 1px solid #33415c; border-radius: 8px; color: #e8eef7; padding: 8px 10px; font-size: 14px; }
+  .sub { font-size: 13px; color: #a7b4c6; margin-bottom: 16px; }
+  .cat { border-top: 1px solid #2c3c55; padding-top: 12px; margin-top: 16px; }
+  .cat > button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 8px; background: none; border: none; color: #eef2f8; text-align: left; padding: 8px 0; min-height: 44px; }
+  .cat > button .t { font-size: 16px; font-weight: 700; }
+  .cat > button .sum { display: block; font-size: 13px; color: #a7b4c6; font-weight: 400; margin-top: 2px; }
+  .chev { width: 28px; height: 28px; color: #ffd21f; transition: transform .2s; flex-shrink: 0; }
+  .chev.open { transform: rotate(180deg); }
+  .catbody { padding: 8px 0 4px; font-size: 14px; }
+  .rowline { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+  .rowline label { font-size: 14px; font-weight: 500; }
+  .field { width: 100%; background: #0e131c; border: 1px solid #2c3c55; border-radius: 12px; color: #eef2f8; padding: 10px; font-size: 14px; margin-top: 4px; font-family: inherit; }
+  .field[readonly] { color: #a7b4c6; }
+  textarea.field { min-height: 56px; resize: vertical; }
+  .hint { font-size: 13px; color: #a7b4c6; margin-top: 4px; }
+  .hint.warn { color: #f2b25c; }
+  .hint button { background: none; border: none; color: #8fb8e8; text-decoration: underline; font-size: 13px; padding: 0; }
+  .status { margin-top: 8px; border: 1px solid #2c3c55; background: #0e131c; border-radius: 12px; padding: 12px; font-size: 14px; line-height: 1.6; }
+  .pills { display: flex; gap: 6px; }
+  .pill { border-radius: 999px; border: 1px solid #2c3c55; background: #1f2c42; color: #eef2f8; padding: 6px 12px; font-size: 13px; }
+  .pill.on { background: #f2b25c; color: #2a1a04; border-color: #f2b25c; font-weight: 700; }
+  .tabcard { margin-top: 12px; background: #0f1830; border: 1px solid #2c3c55; border-radius: 12px; padding: 12px; }
+  .tabcard label { font-size: 13px; color: #8b98ad; display: block; margin: 10px 0 4px; }
+  .tabcard label:first-child { margin-top: 0; }
+  .scanbox { margin-top: 10px; background: #182233; border: 1px solid #f2b25c; border-radius: 12px; padding: 12px; font-size: 14px; }
+  .scanbox .row { display: flex; gap: 8px; margin-top: 10px; }
+  .scanbox .row button { flex: 1; border-radius: 10px; padding: 10px; font-size: 14px; font-weight: 700; }
+  .scanbox .yes { background: #f2b25c; color: #2a1a04; border: none; }
+  .scanbox .no { background: #1f2c42; color: #eef2f8; border: 1px solid #2c3c55; }
   .srclist { margin-top: 10px; }
-  .srclist .group { font-size: 13px; color: #f5b942; margin: 8px 0 4px; }
+  .srclist > button { display: flex; width: 100%; justify-content: space-between; align-items: center; background: none; border: none; color: #eef2f8; font-size: 14px; padding: 4px 0; text-align: left; }
+  .srclist .group { font-size: 13px; color: #f2b25c; margin: 8px 0 4px; }
   .srclist .src { display: flex; gap: 8px; align-items: flex-start; padding: 4px 0; font-size: 14px; }
-  .srclist .src input { margin-top: 4px; }
+  .srclist .src input { margin-top: 4px; width: 18px; height: 18px; accent-color: #f2b25c; flex-shrink: 0; }
   .srclist .src small { display: block; font-size: 12px; color: #8b98ad; }
-  .btn { display: block; width: 100%; background: #f5b942; color: #1a1405; border: none; border-radius: 10px; padding: 10px; font-size: 14px; font-weight: 700; text-align: center; margin-top: 12px; }
-  .btn.ghost { background: #1d2b45; color: #e8eef7; border: 1px solid #33415c; font-weight: 400; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .chip { border-radius: 999px; border: 1px solid #2c3c55; background: #1f2c42; color: #eef2f8; padding: 6px 12px; font-size: 13px; }
+  .chip.on { background: #f2b25c; color: #2a1a04; border-color: #f2b25c; font-weight: 700; }
+  .btn { display: block; width: 100%; background: #f2b25c; color: #2a1a04; border: none; border-radius: 10px; padding: 12px; font-size: 15px; font-weight: 700; text-align: center; margin-top: 12px; }
+  .btn.blue { background: #2f8cff; color: #fff; min-height: 56px; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .btn.red { background: #d9534f; color: #fff; }
+  .btn.ghost { background: #1f2c42; color: #eef2f8; border: 1px solid #2c3c55; font-weight: 400; }
+  .btn:disabled { opacity: .4; }
   .report { margin-top: 10px; font-size: 13px; color: #c4d0e4; background: #0f1830; border-radius: 8px; padding: 10px; }
+  .checkzone { margin-top: 12px; background: #0e131c; border: 1px solid #2c3c55; border-radius: 12px; padding: 12px; }
+  .checkzone h3 { font-size: 16px; margin-top: 14px; }
+  .checkzone h3:first-child { margin-top: 0; }
+  .checkzone .gitem { display: flex; gap: 10px; align-items: flex-start; margin-top: 10px; }
+  .checkzone .gitem input { margin-top: 4px; width: 20px; height: 20px; accent-color: #f2b25c; flex-shrink: 0; }
+  .checkzone .gitem .ex { font-size: 13px; color: #a7b4c6; margin-top: 2px; white-space: pre-line; }
+  .checkzone ul.repairs { margin: 8px 0 0 20px; font-size: 14px; }
+  .checkzone ul.repairs li { margin-bottom: 8px; }
+  .checkzone ul.repairs .d { color: #a7b4c6; font-size: 13px; }
+  .rewire { margin-top: 10px; border: 1px solid #2c3c55; background: #182233; border-radius: 12px; padding: 12px; font-size: 14px; }
+  .rewire ol { margin: 6px 0 0 20px; color: #a7b4c6; }
+  .rewire .who { margin-top: 10px; background: #0e131c; border: 1px solid #2c3c55; border-radius: 8px; padding: 10px; }
+  .rewire .twobtns { display: flex; gap: 8px; margin-top: 10px; }
+  .rewire .twobtns button { flex: 1; border-radius: 10px; padding: 10px; font-size: 14px; font-weight: 700; min-height: 48px; }
+  .rewire .twobtns .k { background: #1f2c42; color: #eef2f8; border: 1px solid #2c3c55; }
+  .rewire .twobtns .nk { background: #1f2c42; color: #eef2f8; border: 1px solid #2c3c55; }
+  .rewire .confirm { width: 100%; background: #2f8cff; color: #fff; border: none; border-radius: 10px; padding: 10px; font-size: 14px; font-weight: 700; margin-top: 10px; min-height: 48px; }
+  .rewire .confirm.ghost { background: #1f2c42; color: #eef2f8; border: 1px solid #2c3c55; }
+  .rewire .okline { margin-top: 10px; font-weight: 700; color: #7cc47f; }
+  .coverage { font-size: 13px; color: #a7b4c6; margin-top: 14px; line-height: 1.7; }
+  .q { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; border: none; background: #ffd21f; color: #2a1a04; font-size: 16px; font-weight: 800; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+  .savebar { margin-top: 20px; }
+  .savenote { text-align: center; font-size: 13px; margin-top: 8px; min-height: 20px; }
+  .savenote.ok { color: #7cc47f; }
+  .savenote.warn { color: #f2b25c; }
   footer { text-align: center; color: #8b98ad; font-size: 12px; margin-top: 32px; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #1f2c42; border: 1px solid #2c3c55; color: #eef2f8; border-radius: 999px; padding: 10px 18px; font-size: 14px; z-index: 70; display: none; max-width: 92vw; text-align: center; }
+  .modal-backdrop { position: fixed; inset: 0; z-index: 50; display: none; }
+  .modal-backdrop.open { display: block; }
+  .modal-bg { position: absolute; inset: 0; background: rgba(0,0,0,.4); }
+  .modal { position: absolute; left: 50%; top: 50%; width: min(22rem, calc(100vw - 2rem)); border-radius: 16px; border: 1px solid #2c3c55; background: #182233; box-shadow: 0 12px 40px rgba(0,0,0,.35); }
+  .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid #2c3c55; padding: 12px 16px; cursor: grab; touch-action: none; }
+  .modal-head:active { cursor: grabbing; }
+  .modal-head b { font-size: 16px; }
+  .modal-x { width: 36px; height: 36px; border-radius: 50%; border: 1px solid #2c3c55; background: #0e131c; color: #eef2f8; font-size: 18px; flex-shrink: 0; }
+  .modal-body { max-height: 60dvh; overflow-y: auto; padding: 16px; font-size: 14px; line-height: 1.7; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="samplebar">成品樣品 · 全部假資料 · 設定面板：右上角齒輪（32px）點開。每段說明都可以收起，收起後只剩「○○說明」一行。</div>
+  <div class="samplebar">成品樣品 · 全部假資料 · 設定面板：五個分類預設收起，點標題展開；黃色圓形「？」點開是可拖曳彈窗；清理分類裡有「檢查系統」按鍵，點了真的跑出三區範例結果。儲存庫欄位可以打字，貼網址會自動糾正。</div>
   <div class="topnav">
     <a class="btn" href="index.html">← 回樣品首頁</a>
     <a class="btn" href="overview.html">← 回總覽</a>
   </div>
-  <h1>⚙ 設定</h1>
-  <p class="sub">設定面板照固定順序分分類，每個分類都能收起／展開；帳號與 GitHub 是唯讀綁定值。</p>
-
-  <div class="cat">
-    <h2>帳號與連結 <span class="state">（唯讀，不要做成可編輯輸入框）</span></h2>
-    <div class="row"><span>Facebook</span><span class="val">已綁定：範例使用者</span></div>
-    <div class="row"><span>GitHub</span><span class="val">範例儲存庫</span></div>
-    <div class="helpnote"><b>帳號說明 ▸</b><span class="body">（收起時只剩這一行；點了才展開。帳號綁定在 Muse 的連線設定裡做，不是在這裡寫密碼。）</span></div>
+  <div class="title-row">
+    <h1>⚙ 設定</h1>
+    <button class="q" type="button" data-help="settings" aria-label="設定說明">?</button>
   </div>
+  <p class="sub">設定面板照固定順序分五類，每個分類都能收起／展開；帳號與 GitHub 是唯讀綁定值，儲存庫欄位可以打字。</p>
 
-  <div class="cat">
-    <h2>GitHub 備份 <span class="state">（GitHub 模式才用）</span></h2>
-    <div class="row"><span>儲存庫</span><span class="val">範例儲存庫（唯讀）</span></div>
-    <div class="row"><span>儲存方式</span><span class="val">GitHub 模式</span></div>
-    <div class="helpnote"><b>儲存方式說明 ▸</b><span class="body">（收起時只剩這一行。兩種模式功能一樣，只是存放位置不同；選錯之後可以換。）</span></div>
-  </div>
+  <!-- 帳號與連結 -->
+  <section class="cat" id="cat-account">
+    <button type="button" data-group="account" aria-expanded="false">
+      <span class="t">帳號與連結</span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="catbody" data-body="account" hidden>
+      <div class="rowline">
+        <label for="accountInput">Facebook 帳號（顯示用，唯讀）</label>
+        <button class="q" type="button" data-help="account" aria-label="帳號說明">?</button>
+      </div>
+      <input class="field" id="accountInput" value="範例使用者" readonly>
+    </div>
+  </section>
 
-  <div class="cat">
-    <h2>分頁與分類</h2>
-    <div class="tabcard">
-      <label>分頁名稱</label>
-      <input type="text" value="AI 資訊" readonly>
-      <label style="margin-top:10px">指示（寫給 AI 判讀：一句話說這個分頁收什麼）</label>
-      <textarea rows="2" readonly>AI 相關討論、議題、工具、方法，例如模型、提示詞、應用分享。</textarea>
-      <div class="helpnote"><b>指示說明 ▸</b><span class="body">（收起時只剩這一行。改指示會先掃實際貼文、拼一句建議指示問你改不改，確認後才存檔。）</span></div>
-      <div class="srclist">
-        <div style="font-size:14px;margin-top:8px">社團清單 已選 4 個 ▾（點了收起）</div>
-        <div class="group">社團</div>
-        <div class="src"><input type="checkbox" checked disabled><span>☑ 範例 AI 交流社團 A<small>推薦理由：最近貼文多是 AI 工具討論</small></span></div>
-        <div class="src"><input type="checkbox" checked disabled><span>☑ 範例 AI 交流社團 B<small>社團介紹：AI 應用交流</small></span></div>
-        <div class="group">追蹤專頁</div>
-        <div class="src"><input type="checkbox" checked disabled><span>☑ 範例 AI 專頁 A<small>推薦理由：過去貼文是 AI 教學</small></span></div>
-        <div class="src"><input type="checkbox" checked disabled><span>☑ 範例 AI 專頁 B<small>推薦理由：過去貼文是 AI 工具分享</small></span></div>
-        <div class="group">其他來源</div>
-        <div class="src"><input type="checkbox" disabled><span>☐ 首頁動態<small>照內容走，不固定歸某一頁</small></span></div>
+  <!-- GitHub 備份 -->
+  <section class="cat" id="cat-github">
+    <button type="button" data-group="github" aria-expanded="false">
+      <span class="t">GitHub 備份</span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="catbody" data-body="github" hidden>
+      <p style="font-weight:500">資料要放哪裡（只在這裡改；教學第二步只顯示目前選的）</p>
+      <div class="rowline">
+        <div class="pills" role="group" aria-label="資料儲存方式">
+          <button class="pill" type="button" data-storage="local">放本地（Muse 資料夾）</button>
+          <button class="pill on" type="button" data-storage="github">放 GitHub</button>
+        </div>
+        <button class="q" type="button" data-help="storage" aria-label="儲存方式說明">?</button>
+      </div>
+      <div class="rowline">
+        <label for="repoInput">GitHub 儲存庫（帳號／名稱）</label>
+        <button class="q" type="button" data-help="repo" aria-label="儲存庫說明">?</button>
+      </div>
+      <input class="field" id="repoInput" value="demo-user/demo-ainews" placeholder="帳號/儲存庫，或貼上 GitHub 網址">
+      <p class="hint" id="repoHint"></p>
+      <p class="hint"><button type="button" id="repoDemoFill">試試：把 https://github.com/demo-user/demo-ainews.git 貼進來</button></p>
+      <p class="status">上次分頁改名同步（範例）：2026-12-10，AI 資訊沒有改名；資料夾與「系統紀錄.md」沒有變動。</p>
+    </div>
+  </section>
+
+  <!-- 分頁與分類 -->
+  <section class="cat" id="cat-tabs">
+    <button type="button" data-group="tabs" aria-expanded="false">
+      <span class="t">分頁與分類</span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="catbody" data-body="tabs" hidden>
+      <div id="tabCards"></div>
+      <button class="btn ghost" type="button" id="addTabBtn">＋ 新增分頁</button>
+      <div class="rowline" style="margin-top:6px">
+        <span style="font-size:13px;color:#a7b4c6">新增分頁時，指示沒填不能儲存。</span>
+        <button class="q" type="button" data-help="addtab" aria-label="新增分頁說明">?</button>
       </div>
     </div>
-    <div class="btn ghost">＋ 新增分頁</div>
-    <div class="helpnote"><b>新增分頁說明 ▸</b><span class="body">（收起時只剩這一行。新增分頁時指示沒填不能送出。）</span></div>
-  </div>
+  </section>
 
-  <div class="cat">
-    <h2>過濾</h2>
-    <div class="row"><span>只要 AI 資訊</span><span class="val">關</span></div>
-    <div class="row"><span>不要業配推銷</span><span class="val">開</span></div>
-    <div class="helpnote"><b>過濾說明 ▸</b><span class="body">（收起時只剩這一行。用篩選的時候要跳警報：可能會漏掉資訊、被錯誤過濾。）</span></div>
-    <div class="helpnote"><b>AI 過濾說明 ▸</b><span class="body">（收起時只剩這一行。被濾掉的文章不會被刪掉，還在「全部」頁。）</span></div>
-  </div>
+  <!-- 清理 -->
+  <section class="cat" id="cat-cleanup">
+    <button type="button" data-group="cleanup" aria-expanded="false">
+      <span class="t">清理</span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="catbody" data-body="cleanup" hidden>
+      <p class="status">真刪尚未啟用（範例）：還沒成功推上 GitHub 前，超過 7 天的貼文只隱藏、不刪除；推成功後還要逐筆讀回確認備份、標記「已歸檔」，才會開始真刪。</p>
+      <p class="status">上次自動清理報告（範例）：2026-12-10，自動刪掉貼文 0 則、圖片 0 張、還沒送出的決定 0 筆。</p>
+      <div id="cleanupMain">
+        <div class="rowline">
+          <button class="btn blue" type="button" id="cleanupBtn" style="flex:1">🗑 清理：先列出要清的項目</button>
+          <button class="q" type="button" data-help="cleanup" aria-label="清理說明">?</button>
+        </div>
+      </div>
+      <div id="cleanupPreview" hidden></div>
+      <div id="cleanupReport" hidden></div>
+      <div class="rowline" style="margin-top:16px">
+        <button class="btn blue" type="button" id="checkBtn" style="flex:1">⚙ 檢查系統</button>
+        <button class="q" type="button" data-help="check" aria-label="檢查說明">?</button>
+      </div>
+      <p class="hint" id="checkProgress" hidden>正在檢查：退場貼文、重複貼文、孤兒資料、設定、規則一致、分頁歸屬、路徑——背景跑，設定面板可以繼續用，不用等。</p>
+      <div id="checkResult" hidden></div>
+    </div>
+  </section>
 
-  <div class="cat">
-    <h2>清理</h2>
-    <p style="font-size:14px;color:#c4d0e4">按下去先列清單、不動任何資料；按「確認清理」才真的刪，刪完顯示清理報告。</p>
-    <div class="btn ghost">清理：先列出要清的項目</div>
-    <div class="helpnote"><b>清理說明 ▸</b><span class="body">（收起時只剩這一行。清得到網頁資料庫的過期貼文、圖片、未送出的決定和孤兒資料；清不到 GitHub、本機原始快照、瀏覽器快取。）</span></div>
-    <div class="report">上次自動清理報告（範例）：2026-12-10，刪貼文 0 則、刪圖 0 張、刪決定 0 筆。<br>真刪狀態（範例）：已歸檔標記逐筆確認中；沒確認到的只隱藏、不真刪。</div>
-  </div>
+  <!-- 系統狀態 -->
+  <section class="cat" id="cat-status">
+    <button type="button" data-group="status" aria-expanded="false">
+      <span class="t">系統狀態<span class="sum" id="statusSummary">最近一次送出：12/10 06:00，成功（範例）</span></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="catbody" data-body="status" hidden>
+      <p style="color:#a7b4c6">最近一次送出：12/10 06:00，成功（共 1 則。第 1 則留言已送出成功）（範例）。只顯示最新一次，不做整區紀錄。</p>
+    </div>
+  </section>
 
-  <div class="btn">儲存設定（分頁、過濾）</div>
+  <div class="savebar">
+    <button class="btn" type="button" id="saveBtn" style="background:#2f8cff;color:#fff">儲存設定（分頁、過濾）</button>
+    <p class="savenote" id="saveNote"></p>
+  </div>
 
   <footer>成品樣品（全部假資料）· Ainews 通用版專案包 general-package/sample/settings.html</footer>
 </div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<div class="modal-backdrop" id="helpBackdrop">
+  <div class="modal-bg" id="helpBg"></div>
+  <div class="modal" id="helpModal" role="dialog" aria-modal="true">
+    <div class="modal-head" id="helpHead"><b id="helpTitle"></b><button class="modal-x" type="button" id="helpX" aria-label="關閉說明">✕</button></div>
+    <div class="modal-body" id="helpBody"></div>
+  </div>
+</div>
+
+<script>
+var HELP = {
+  settings: { title: '設定說明', body: '點分類標題收起或展開，要改哪一類就點開哪一類。' },
+  account: { title: '帳號說明', body: '這是綁定的 Facebook 帳號，只能看、不能改。要換帳號，照通用版專案包流程由 Muse 重新綁定。' },
+  storage: { title: '儲存方式說明', body: '標為「留」的文章會照分頁分資料夾存進下面這個儲存庫備份。兩種模式功能一樣，只是存放位置不同；選錯之後可以換。' },
+  repo: { title: '儲存庫說明', body: '直接打「帳號/儲存庫」，或把 GitHub 網址整串貼上來都可以：有 https、結尾多一個斜線、結尾 .git 都沒關係，按「儲存設定」時會自動轉成帳號／名稱。分頁改名時資料夾跟著改名，並在儲存庫的「系統紀錄.md」記一筆；每天的更新也記在同一份。' },
+  rename: { title: '改名說明', body: '隨時可改：改名不會讓連結失效；放 GitHub 的話，資料夾跟著改名，並記在「系統紀錄.md」。' },
+  instruction: { title: '指示說明', body: '改指示會先掃實際貼文、拼一句建議指示問你改不改，確認後才存檔。指示統一成一句，網頁過濾和每日整理篩選共用同一句。' },
+  scan: { title: '掃描說明', body: '掃完會列出分類和一句建議指示，你確認了才換，不會自己改。' },
+  filter: { title: '過濾說明', body: '只顯示勾選的分類，其他分類不會出現在這一頁。' },
+  aifilter: { title: 'AI 過濾說明', body: 'AI 可能漏掉或判錯。沒選中的還在「全部」頁，不會被刪掉。' },
+  addtab: { title: '新增分頁說明', body: '新增分頁時指示沒填不能儲存。分頁名稱、指示都可以改；改名不會讓連結失效。' },
+  cleanup: { title: '清理說明', body: '刪掉發文超過 8 天、而且已標記「已歸檔」（確認備份完成）的貼文（超過 7 天先不顯示）、沒對應貼文的圖片和決定，也檢查路徑有沒有不一致。還沒確認備份的貼文不刪。7 天內的貼文、設定、已送出紀錄不動。清不到 GitHub、本機原始快照和瀏覽器快取。' },
+  check: { title: '檢查說明', body: '只讀檢查，不刪改任何東西。查完分三區列出來：可清的垃圾、要修的問題、要改短的路徑；都要你確認才動手。這是固定項目的健康檢查，只查列出的項目，沒辦法像教授級反方批判那樣開放式深挖。' }
+};
+var toast = document.getElementById('toast'), toastTimer = null;
+function showToast(msg) {
+  toast.textContent = msg; toast.style.display = 'block';
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ toast.style.display = 'none'; }, 2600);
+}
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+/* 說明彈窗：可拖曳（按住標題列），點旁邊空白處或右上叉叉關閉。 */
+var helpBackdrop = document.getElementById('helpBackdrop'), helpModal = document.getElementById('helpModal');
+var drag = null;
+function openHelp(key) {
+  var h = HELP[key]; if (!h) return;
+  document.getElementById('helpTitle').textContent = h.title;
+  document.getElementById('helpBody').textContent = h.body;
+  helpModal.style.transform = 'translate(-50%, -50%)';
+  helpBackdrop.classList.add('open');
+}
+function closeHelp() { helpBackdrop.classList.remove('open'); }
+document.getElementById('helpBg').addEventListener('click', closeHelp);
+document.getElementById('helpX').addEventListener('click', closeHelp);
+document.getElementById('helpHead').addEventListener('pointerdown', function(e){
+  if (e.target.closest('button')) return;
+  var r = helpModal.getBoundingClientRect();
+  drag = { px: e.clientX, py: e.clientY, ox: r.left + r.width / 2, oy: r.top + r.height / 2 };
+  e.currentTarget.setPointerCapture(e.pointerId);
+});
+document.getElementById('helpHead').addEventListener('pointermove', function(e){
+  if (!drag) return;
+  helpModal.style.transform = 'translate(' + (drag.ox + e.clientX - drag.px - window.innerWidth / 2) + 'px,' + (drag.oy + e.clientY - drag.py - window.innerHeight / 2) + 'px)';
+  helpModal.style.left = '50%'; helpModal.style.top = '50%';
+});
+['pointerup','pointercancel'].forEach(function(ev){
+  document.getElementById('helpHead').addEventListener(ev, function(){ drag = null; });
+});
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeHelp(); });
+document.addEventListener('click', function(e){
+  var q = e.target.closest('[data-help]');
+  if (q) openHelp(q.getAttribute('data-help'));
+});
+
+/* 設定分類收起／展開（預設全部收起）。 */
+function toggleGroup(name, force) {
+  var btn = document.querySelector('[data-group="' + name + '"]');
+  var body = document.querySelector('[data-body="' + name + '"]');
+  var open = force !== undefined ? force : body.hidden;
+  body.hidden = !open;
+  btn.setAttribute('aria-expanded', String(open));
+  btn.querySelector('.chev').classList.toggle('open', open);
+  if (name === 'status') document.getElementById('statusSummary').style.display = open ? 'none' : 'block';
+}
+document.querySelectorAll('[data-group]').forEach(function(btn){
+  btn.addEventListener('click', function(){ toggleGroup(btn.getAttribute('data-group')); });
+});
+if (location.hash === '#tabs') {
+  toggleGroup('tabs', true);
+  setTimeout(function(){ document.getElementById('cat-tabs').scrollIntoView(); }, 60);
+}
+
+/* 儲存方式切換。 */
+var storageChoice = 'github';
+document.querySelectorAll('[data-storage]').forEach(function(b){
+  b.addEventListener('click', function(){
+    storageChoice = b.getAttribute('data-storage');
+    document.querySelectorAll('[data-storage]').forEach(function(x){ x.classList.toggle('on', x === b); });
+    HELP.storage.body = storageChoice === 'github'
+      ? '標為「留」的文章會照分頁分資料夾存進下面這個儲存庫備份。兩種模式功能一樣，只是存放位置不同；選錯之後可以換。'
+      : '資料只放本地，不備份到 GitHub。兩種模式功能一樣，只是存放位置不同；選錯之後可以換。';
+    showToast('範例：已選「' + (storageChoice === 'github' ? '放 GitHub' : '放本地') + '」。');
+  });
+});
+
+/* 儲存庫自動糾正（跟真的 normalizeGithubRepo 同一套規則）。 */
+function normalizeGithubRepo(raw) {
+  var s = raw.trim(); if (!s) return null;
+  s = s.replace(/^(https?:\/\/)?(www\.)?github\.com[/:]/i, '');
+  s = s.replace(/^git@github\.com:/i, '');
+  s = s.replace(/\.git$/i, '');
+  s = s.replace(/^\/+|\/+$/g, '');
+  var parts = s.split('/').filter(Boolean);
+  if (parts.length < 2) return null;
+  var owner = parts[0], repo = parts[1];
+  if (!/^[A-Za-z0-9_.-]+$/.test(owner) || !/^[A-Za-z0-9_.-]+$/.test(repo)) return null;
+  if (owner === '.' || owner === '..' || repo === '.' || repo === '..') return null;
+  return owner + '/' + repo;
+}
+var repoInput = document.getElementById('repoInput'), repoHint = document.getElementById('repoHint');
+function updateRepoHint() {
+  var v = repoInput.value, n = normalizeGithubRepo(v);
+  if (!v.trim()) { repoHint.textContent = ''; repoHint.className = 'hint'; return; }
+  if (n) {
+    if (n !== v.trim()) { repoHint.textContent = '偵測到 GitHub 網址，儲存時會自動改成：' + n; repoHint.className = 'hint'; }
+    else { repoHint.textContent = '格式正確：' + n; repoHint.className = 'hint'; }
+  } else {
+    repoHint.textContent = '這串看起來不像 GitHub 儲存庫：可以打「帳號/儲存庫」，或貼 https://github.com/帳號/儲存庫 這樣的網址。';
+    repoHint.className = 'hint warn';
+  }
+}
+repoInput.addEventListener('input', updateRepoHint);
+document.getElementById('repoDemoFill').addEventListener('click', function(){
+  repoInput.value = 'https://github.com/demo-user/demo-ainews.git';
+  updateRepoHint();
+});
+updateRepoHint();
+
+/* 分頁卡。 */
+var tabs = [
+  { name: 'AI 資訊', instruction: 'AI 相關討論、議題、工具、方法，例如模型、提示詞、應用分享。', sources: [
+    { group: '社團', name: '範例 AI 交流社團 A', desc: '推薦理由：最近貼文多是 AI 工具討論', checked: true },
+    { group: '社團', name: '範例 AI 交流社團 B', desc: '社團介紹：AI 應用交流', checked: true },
+    { group: '社團', name: '範例 AI 交流社團 C', desc: '社團介紹：AI 新聞與討論', checked: true },
+    { group: '追蹤專頁', name: '範例 AI 專頁 A', desc: '推薦理由：過去貼文是 AI 教學', checked: true },
+    { group: '追蹤專頁', name: '範例 AI 專頁 B', desc: '推薦理由：過去貼文是 AI 工具分享', checked: false },
+    { group: '其他來源', name: '首頁動態', desc: '照內容走，不固定歸某一頁', checked: false }
+  ], filterTopics: ['ai'], aiFilter: true },
+  { name: 'AI 影音', instruction: 'AI 影片、照片、攝影、短劇等影音內容。', sources: [
+    { group: '社團', name: '範例 AI 影音社團', desc: '推薦理由：最近貼文多是 AI 影片', checked: true },
+    { group: '追蹤專頁', name: '範例 AI 專頁 C', desc: '推薦理由：過去貼文是 AI 影片分享', checked: false }
+  ], filterTopics: ['video'], aiFilter: true }
+];
+function renderTabs() {
+  var host = document.getElementById('tabCards');
+  host.innerHTML = tabs.map(function(t, i){
+    var checkedCount = t.sources.filter(function(s){ return s.checked; }).length;
+    var groups = ['社團', '追蹤專頁', '其他來源'].map(function(g){
+      var rows = t.sources.map(function(s, j){
+        if (s.group !== g) return '';
+        return '<label class="src"><input type="checkbox" data-tab="' + i + '" data-src="' + j + '"' + (s.checked ? ' checked' : '') + '><span>' + (s.checked ? '☑ ' : '☐ ') + esc(s.name) + '<small>' + esc(s.desc) + '</small></span></label>';
+      }).join('');
+      return rows ? '<div class="group">' + g + '</div>' + rows : '';
+    }).join('');
+    return '<div class="tabcard" data-tabcard="' + i + '">' +
+      '<div class="rowline" style="margin-top:0"><input class="field" style="margin-top:0" value="' + esc(t.name) + '" data-name="' + i + '" aria-label="分頁名稱">' +
+      '<button class="q" type="button" data-help="rename" aria-label="改名說明">?</button></div>' +
+      '<label>指示（寫給 AI 判讀：一句話說這個分頁收什麼）</label>' +
+      '<textarea class="field" rows="2" data-instruction="' + i + '">' + esc(t.instruction) + '</textarea>' +
+      '<div class="rowline"><button class="q" type="button" data-help="instruction" aria-label="指示說明">?</button></div>' +
+      '<div class="rowline"><button class="pill" type="button" data-scan="' + i + '">掃描實際貼文，建議一句指示</button>' +
+      '<button class="q" type="button" data-help="scan" aria-label="掃描說明">?</button></div>' +
+      '<div class="scanbox" data-scanbox="' + i + '" hidden></div>' +
+      '<div class="srclist"><button type="button" data-srctoggle="' + i + '" aria-expanded="false"><span>社團清單 已選 ' + checkedCount + ' 個</span><svg class="chev" style="width:24px;height:24px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>' +
+      '<div data-srclist="' + i + '" hidden>' + groups + '</div></div>' +
+      '<label>過濾（這個分頁只顯示勾選的分類）</label>' +
+      '<div class="chips">' +
+        '<button class="chip' + (t.filterTopics.indexOf('ai') >= 0 ? ' on' : '') + '" type="button" data-topic="' + i + ':ai">AI 資訊</button>' +
+        '<button class="chip' + (t.filterTopics.indexOf('video') >= 0 ? ' on' : '') + '" type="button" data-topic="' + i + ':video">AI 影音</button>' +
+        '<button class="chip' + (t.filterTopics.indexOf('life') >= 0 ? ' on' : '') + '" type="button" data-topic="' + i + ':life">生活</button>' +
+      '</div>' +
+      '<div class="rowline"><button class="q" type="button" data-help="filter" aria-label="過濾說明">?</button>' +
+      '<span style="font-size:14px">AI 過濾：<button class="pill' + (t.aiFilter ? ' on' : '') + '" type="button" data-aifilter="' + i + '">' + (t.aiFilter ? '開' : '關') + '</button></span>' +
+      '<button class="q" type="button" data-help="aifilter" aria-label="AI 過濾說明">?</button></div>' +
+      (i >= 2 ? '<button class="btn ghost" type="button" data-deltab="' + i + '">刪除這個分頁（範例）</button>' : '') +
+    '</div>';
+  }).join('');
+}
+renderTabs();
+document.getElementById('tabCards').addEventListener('click', function(e){
+  var st = e.target.closest('[data-srctoggle]');
+  if (st) {
+    var list = document.querySelector('[data-srclist="' + st.getAttribute('data-srctoggle') + '"]');
+    var open = list.hidden;
+    list.hidden = !open;
+    st.setAttribute('aria-expanded', String(open));
+    st.querySelector('.chev').classList.toggle('open', open);
+    return;
+  }
+  var sc = e.target.closest('[data-scan]');
+  if (sc) {
+    var i = sc.getAttribute('data-scan');
+    var box = document.querySelector('[data-scanbox="' + i + '"]');
+    box.hidden = false;
+    box.innerHTML = '<p>掃描中（範例）：正在讀「' + esc(tabs[i].name) + '」來源的實際貼文…</p>';
+    setTimeout(function(){
+      box.innerHTML = '<p><b>掃描結果（範例）：</b>讀到 3 個分類：AI 工具討論、模型心得、新工具詢問。</p>' +
+        '<p style="margin-top:6px">建議指示：<b>「AI 相關討論、議題、工具、方法，例如模型、提示詞、應用分享。」</b></p>' +
+        '<p style="margin-top:6px;color:#a7b4c6;font-size:13px">例子：範例貼文：AI 工具整理技巧分享、範例貼文：新模型使用心得。</p>' +
+        '<div class="row"><button class="yes" type="button" data-scanok="' + i + '">改成這句</button>' +
+        '<button class="no" type="button" data-scanno="' + i + '">維持原來</button></div>';
+    }, 1200);
+    return;
+  }
+  var ok = e.target.closest('[data-scanok]');
+  if (ok) {
+    var i2 = ok.getAttribute('data-scanok');
+    tabs[i2].instruction = 'AI 相關討論、議題、工具、方法，例如模型、提示詞、應用分享。';
+    renderTabs();
+    showToast('範例：指示已改成建議那句。');
+    return;
+  }
+  var no = e.target.closest('[data-scanno]');
+  if (no) {
+    document.querySelector('[data-scanbox="' + no.getAttribute('data-scanno') + '"]').hidden = true;
+    return;
+  }
+  var tp = e.target.closest('[data-topic]');
+  if (tp) {
+    var parts = tp.getAttribute('data-topic').split(':');
+    var ti = +parts[0], topic = parts[1];
+    var arr = tabs[ti].filterTopics;
+    var at = arr.indexOf(topic);
+    if (at >= 0) arr.splice(at, 1); else arr.push(topic);
+    renderTabs();
+    return;
+  }
+  var af = e.target.closest('[data-aifilter]');
+  if (af) {
+    var ai = +af.getAttribute('data-aifilter');
+    tabs[ai].aiFilter = !tabs[ai].aiFilter;
+    renderTabs();
+    return;
+  }
+  var del = e.target.closest('[data-deltab]');
+  if (del) {
+    tabs.splice(+del.getAttribute('data-deltab'), 1);
+    renderTabs();
+    showToast('範例：分頁已刪除。');
+    return;
+  }
+});
+document.getElementById('tabCards').addEventListener('change', function(e){
+  var cb = e.target.closest('input[type="checkbox"][data-tab]');
+  if (cb) {
+    tabs[+cb.getAttribute('data-tab')].sources[+cb.getAttribute('data-src')].checked = cb.checked;
+    renderTabs();
+    return;
+  }
+  var nm = e.target.closest('[data-name]');
+  if (nm) tabs[+nm.getAttribute('data-name')].name = nm.value;
+  var ins = e.target.closest('[data-instruction]');
+  if (ins) tabs[+ins.getAttribute('data-instruction')].instruction = ins.value;
+});
+document.getElementById('addTabBtn').addEventListener('click', function(){
+  tabs.push({ name: '新分頁', instruction: '', sources: [
+    { group: '社團', name: '範例 AI 交流社團 A', desc: '推薦理由：最近貼文多是 AI 工具討論', checked: false },
+    { group: '其他來源', name: '首頁動態', desc: '照內容走，不固定歸某一頁', checked: false }
+  ], filterTopics: [], aiFilter: false });
+  renderTabs();
+  showToast('範例：已新增分頁，指示還沒填，儲存前要先填。');
+});
+
+/* 清理：先列清單 → 確認清理 → 報告。 */
+var cleanupKinds = null;
+function renderCleanupPreview() {
+  var host = document.getElementById('cleanupPreview');
+  var items = [];
+  if (!cleanupKinds || cleanupKinds.indexOf('retire') >= 0) {
+    items.push('<li>退場貼文 2 則（發文超過 8 天）：範例貼文：新模型使用心得、範例貼文：舊工具分享；連同圖片 1 張、還沒送出的決定 0 筆一起刪</li>');
+  }
+  if (!cleanupKinds || cleanupKinds.indexOf('orphanImages') >= 0) {
+    items.push('<li>沒有對應貼文的圖片 3 張：圖檔還在，但沒有任何貼文在用它</li>');
+  }
+  host.hidden = false;
+  host.innerHTML = items.length
+    ? '<div class="checkzone"><p class="font-display" style="font-weight:700">要清理的項目（共 ' + items.length + ' 類，範例）</p><ul style="margin:8px 0 0 20px;font-size:14px">' + items.join('') + '</ul>' +
+      '<button class="btn red" type="button" id="confirmCleanupBtn">確認清理</button>' +
+      '<p class="hint">還沒按「確認清理」之前，什麼都不會刪。</p></div>'
+    : '<div class="checkzone"><p>檢查完了：沒有要清的東西，全部乾淨（範例）。</p></div>';
+  var btn = document.getElementById('confirmCleanupBtn');
+  if (btn) btn.addEventListener('click', function(){
+    document.getElementById('cleanupPreview').hidden = true;
+    var rep = document.getElementById('cleanupReport');
+    rep.hidden = false;
+    rep.innerHTML = '<div class="report">清理報告（範例）：刪貼文 2 則、刪圖 4 張、刪決定 0 筆。7 天內的貼文、設定、已送出紀錄、GitHub 的東西都沒動。</div>';
+    showToast('範例：已清理（不會真的刪資料）。');
+  });
+}
+document.getElementById('cleanupBtn').addEventListener('click', function(){
+  cleanupKinds = null;
+  renderCleanupPreview();
+});
+
+/* 檢查系統：背景跑 → 三區範例結果。 */
+var checkState = { rewire1: 'open', rewire2: 'open', rewire2keeps: null };
+function renderCheckResult() {
+  var host = document.getElementById('checkResult');
+  host.hidden = false;
+  host.innerHTML =
+    '<div class="checkzone">' +
+    '<p style="font-weight:700">檢查結果</p>' +
+    '<p style="font-size:13px;color:#a7b4c6">12/11 00:41 檢查（範例）：貼文 30 則、決定 2 筆、分頁 7 個。</p>' +
+    '<h3>一、可清的垃圾（勾選後交給清理）</h3>' +
+    '<label class="gitem"><input type="checkbox" data-garbage="retire" checked><span><b>退場貼文 2 則</b><br><span style="color:#a7b4c6">發文超過 8 天、已確認備份進文檔、標記「已歸檔」的貼文，連同圖片 1 張、還沒送出的決定 0 筆一起刪。</span><span class="ex">・範例貼文：新模型使用心得\n・範例貼文：舊工具分享</span></span></label>' +
+    '<label class="gitem"><input type="checkbox" data-garbage="orphanImages" checked><span><b>沒有對應貼文的圖片 3 張</b><br><span style="color:#a7b4c6">圖檔還在，但沒有任何貼文在用它。</span><span class="ex">・post-images/2026-12-03/範例圖1.jpg\n・post-images/2026-12-03/範例圖2.jpg</span></span></label>' +
+    '<button class="btn red" type="button" id="handoffBtn">把勾選的交給清理去清</button>' +
+    '<p class="hint">還沒按清理那邊的「確認清理」之前，什麼都不會刪。</p>' +
+    '<h3>二、要修的問題（修繕清單）</h3>' +
+    '<ul class="repairs"><li><b>分頁「AI 影音」的指示跟分類指示對不起來</b><span class="d">設定裡的指示跟分類指示寫得不一樣，網頁過濾和每日整理篩選照理要用同一句，現在兩邊會判出不同結果。</span></li></ul>' +
+    '<p class="hint">這些列在修繕清單，助理會逐項修，不在這裡刪、不在這裡改。</p>' +
+    '<h3>三、要改短的路徑（逐項確認後才改）</h3>' +
+    '<p style="font-size:13px;color:#a7b4c6">每一個被淘汰的功能，都列出：誰在用它、用它的功能保不保留、保留的話改成怎麼直接對接上游。逐項確認後才改；改完確認沒人用，被淘汰的功能才能刪。範例只列 2 項，真的登錄表有 4 項。</p>' +
+    '<div class="rewire" id="rewire1">' +
+      '<p><b>被淘汰的：cleanupRetiredItems（整支退場清理動作）</b></p>' +
+      '<p style="color:#a7b4c6;margin-top:4px">頁面和排程都沒有呼叫它。退場清理真正走的，是 getDigest 和 saveDigestItems 裡直接呼叫的 runRetentionCleanup，不是經過這支動作。</p>' +
+      '<p style="margin-top:8px"><b>現在怎麼繞著走：</b></p>' +
+      '<ol><li>頁面「清理」按鈕走的是 previewCleanup／runCleanup，不經過它</li><li>0 點抓資料、6 點複查的排程沒有呼叫它</li><li>退場真刪真正走的是 getDigest 和 saveDigestItems 裡直接呼叫的 runRetentionCleanup</li></ol>' +
+      '<p style="margin-top:8px">誰在用它：<strong>已經沒人用</strong>（程式、排程都沒在叫它）。</p>' +
+      (checkState.rewire1 === 'readyToDelete'
+        ? '<p class="okline">已確認可以刪：下次改版由助理把這段程式刪掉，刪完會再檢查一次。</p>'
+        : '<button class="confirm ghost" type="button" data-rewire1>確認沒人用，可以刪</button>') +
+      '<p style="color:#a7b4c6;margin-top:8px">狀態：' + (checkState.rewire1 === 'readyToDelete' ? '可以刪了' : '還沒決定完') + '——' + (checkState.rewire1 === 'readyToDelete' ? '已確認沒人用，可以刪了：下次改版由助理把這支程式刪掉，刪完會再檢查一次，確認真的沒人用。' : '已經沒人用它：確認「可以刪」，它就會排進刪除（下次改版由助理刪掉程式）。') + '</p>' +
+    '</div>' +
+    '<div class="rewire" id="rewire2">' +
+      '<p><b>被淘汰的：runCleanup 裡重算一次退場清單的繞路</b></p>' +
+      '<p style="color:#a7b4c6;margin-top:4px">runCleanup 先叫 scanCleanup 算出退場清單，卻把結果丟掉不用，改叫 runRetentionCleanup 從頭重算一次（同一條規則、同一批貼文）。被淘汰的是「重算」這段，不是 runRetentionCleanup 本身——它還要留給自動清理用。</p>' +
+      '<p style="margin-top:8px"><b>現在怎麼繞著走：</b></p>' +
+      '<ol><li>runCleanup 叫 scanCleanup，算出退場貼文清單</li><li>清單裡的 retireItems 被丟掉、沒有用來刪</li><li>改叫 runRetentionCleanup，從頭再算一次同一條規則的退場清單</li></ol>' +
+      '<div class="who"><p><b>誰在用它：runCleanup（手動清理，要保留）</b></p><p style="color:#a7b4c6">設定面板「清理」按鈕按下「確認清理」後跑的那支。</p>' +
+      (checkState.rewire2 === 'open'
+        ? '<div class="twobtns"><button class="k" type="button" data-rewire2keep="true">保留</button><button class="nk" type="button" data-rewire2keep="false">不保留</button></div>'
+        : checkState.rewire2 === 'keeps'
+          ? '<p style="margin-top:8px"><b>保留的話，改成這樣直接對接上游：</b></p><p style="color:#a7b4c6">runCleanup 直接用 scanCleanup 算好的 retireItems 刪（連同圖片和未送出的決定一起清）；runRetentionCleanup 只留給打開頁面時的自動清理和存檔後用，不再被手動清理經過。</p><button class="confirm" type="button" data-rewire2confirm>確認改成這樣對接</button>'
+          : '<p class="okline">已確認保留，改法也確認了，等助理改程式。</p>') +
+      '</div>' +
+      '<p style="color:#a7b4c6;margin-top:8px">狀態：' + (checkState.rewire2 === 'confirmed' ? '已確認改法，等助理改' : '還沒決定完') + '——' + (checkState.rewire2 === 'confirmed' ? '已確認改法：保留的功能會照建議直接對接上游，等助理改好程式，再檢查一次，確認被淘汰的那段真的沒人用，才能刪。' : '還沒決定：請逐項看下面誰在用它，再決定保留或不保留。') + '</p>' +
+    '</div>' +
+    '<p class="coverage">這次檢查了什麼：退場貼文：發文超過 8 天、已確認備份、已歸檔（跟清理同一條規則）；重複貼文：同一個固定編號出現兩次以上；孤兒資料：沒有對應貼文的決定、留言、主張、快照紀錄和圖片；設定：不在用的設定 key、已刪功能的舊說法；規則一致：分頁指示 vs 分類指示（教學嚮導用的那句）是不是同一句；分頁歸屬：世界大勢／搞笑有沒有開照內容挑；路徑：四個已知的被淘汰功能／繞路（見第三區），逐項列出誰在用；誠實說明：這是固定項目的健康檢查，只查上面列出的項目，沒辦法像教授級反方批判那樣開放式深挖——沒列出的地方不在這次檢查範圍內。</p>' +
+    '</div>';
+  document.getElementById('handoffBtn').addEventListener('click', function(){
+    var kinds = [];
+    document.querySelectorAll('#checkResult [data-garbage]:checked').forEach(function(c){ kinds.push(c.getAttribute('data-garbage')); });
+    cleanupKinds = kinds.length ? kinds : [];
+    toggleGroup('cleanup', true);
+    renderCleanupPreview();
+    document.getElementById('cat-cleanup').scrollIntoView();
+    showToast('範例：已把勾選的交給清理，先列清單，確認後才刪。');
+  });
+  var r1 = document.querySelector('[data-rewire1]');
+  if (r1) r1.addEventListener('click', function(){ checkState.rewire1 = 'readyToDelete'; renderCheckResult(); });
+  document.querySelectorAll('[data-rewire2keep]').forEach(function(b){
+    b.addEventListener('click', function(){
+      checkState.rewire2 = b.getAttribute('data-rewire2keep') === 'true' ? 'keeps' : 'confirmed';
+      checkState.rewire2keeps = b.getAttribute('data-rewire2keep') === 'true';
+      renderCheckResult();
+    });
+  });
+  var r2c = document.querySelector('[data-rewire2confirm]');
+  if (r2c) r2c.addEventListener('click', function(){ checkState.rewire2 = 'confirmed'; renderCheckResult(); });
+}
+document.getElementById('checkBtn').addEventListener('click', function(){
+  var btn = this;
+  btn.disabled = true;
+  btn.textContent = '正在檢查…';
+  document.getElementById('checkProgress').hidden = false;
+  document.getElementById('checkResult').hidden = true;
+  setTimeout(function(){
+    btn.disabled = false;
+    btn.textContent = '⚙ 檢查系統';
+    document.getElementById('checkProgress').hidden = true;
+    renderCheckResult();
+    showToast('範例：檢查完成，三區結果都在下面。檢查只讀，什麼都沒刪。');
+  }, 1600);
+});
+
+/* 儲存設定。 */
+document.getElementById('saveBtn').addEventListener('click', function(){
+  var note = document.getElementById('saveNote');
+  var empty = tabs.find(function(t){ return !t.instruction.trim(); });
+  if (empty) {
+    note.textContent = '有分頁指示沒填，不能儲存（範例）：「' + empty.name + '」請先填指示。';
+    note.className = 'savenote warn';
+    return;
+  }
+  var n = normalizeGithubRepo(repoInput.value);
+  note.textContent = '設定已儲存（範例，不會真的存）。儲存庫：' + (n || repoInput.value) + '。';
+  note.className = 'savenote ok';
+});
+</script>
 </body>
 </html>
