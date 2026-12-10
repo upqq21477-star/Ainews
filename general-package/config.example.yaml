@@ -192,7 +192,10 @@ filter_mode:
 # ================= 送出決定 =================
 # 每則卡片回覆區有「送出這則」按鈕，就在留言框正下方，按了只送這一則；
 # 留／不留是自己的方框，排在送出按鈕後面，上面有說明。
-# 頁面底部保留「一次送出全部決定」，一次送全部。
+# 頁面沒有整批送出：總覽底部「送出決定」與「你送出的批次與處理結果」兩區已刪除；
+# 無 itemId 的整批送出路徑是助理專用，頁面不再整批送出。
+# 單則送出結果寫進 submission_items 資料庫，設定面板頂端顯示最近一次送出
+# （時間＋成功／部分成功／失敗＋原因）。
 # 決定不用匯出：選好、寫好就會自動存起來，Muse 直接在對話裡讀得到。
 # 按讚、留言直接在臉書做，不走 GitHub；GitHub 只負責存資料。
 # 送出前先讀貼文確認還在，不在的直接標失敗，不跳同意卡。
@@ -201,7 +204,7 @@ filter_mode:
 # 結果不明的停下來查證，不要盲目重試。
 decisions:
   submit_one_button: "送出這則"
-  submit_all_button: "一次送出全部決定"
+  latest_submission_shown_in_settings: true
   export_needed: false
   facebook_actions_via_github: false
   check_post_exists_before_submit: true

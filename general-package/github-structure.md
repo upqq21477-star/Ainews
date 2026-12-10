@@ -12,7 +12,7 @@
 你的儲存庫名稱/
 ├── README.md                  # 入口說明：這個儲存庫是什麼、每日整理備份放哪裡、想建立自己的 Ainews 要看哪一份文件
 ├── 系統紀錄.md                 # 系統紀錄：更新、更名、每天更新各記一筆
-├── general-package/           # 通用版專案包（9 個檔案＋sample/ 樣品資料夾）
+├── general-package/           # 通用版專案包（8 個檔案＋sample/ 樣品資料夾）
 │   ├── README.md
 │   ├── SETUP.md
 │   ├── config.example.yaml
@@ -21,7 +21,6 @@
 │   ├── github-structure.md
 │   ├── LIMITATIONS.md
 │   ├── CHANGELOG.md
-│   ├── example.html           # 範例網頁（靜態展示頁，全部假資料）
 │   └── sample/                # 成品網頁樣品（多頁靜態複本，全部假資料，見 sample/README.md）
 │
 ├── AI資訊/
@@ -62,7 +61,7 @@ Muse 資料夾模式不用 GitHub 儲存庫，但資料夾分法和上面 GitHub
 
 ```text
 Muse 資料夾/Ainews/
-├── general-package/           # 通用版專案包（9 個檔案＋sample/ 樣品資料夾），和整理檔案分開放，不要混在一起
+├── general-package/           # 通用版專案包（8 個檔案＋sample/ 樣品資料夾），和整理檔案分開放，不要混在一起
 │   ├── README.md
 │   ├── SETUP.md
 │   ├── config.example.yaml
@@ -71,7 +70,6 @@ Muse 資料夾/Ainews/
 │   ├── github-structure.md
 │   ├── LIMITATIONS.md
 │   ├── CHANGELOG.md
-│   ├── example.html           # 範例網頁（靜態展示頁，全部假資料）
 │   └── sample/                # 成品網頁樣品（多頁靜態複本，全部假資料，見 sample/README.md）
 │
 ├── AI資訊/
@@ -103,7 +101,7 @@ Muse 資料夾/Ainews/
 
 - 每天的未篩選版和篩選版 md（按分頁資料夾分開放）。
 - 根目錄的系統紀錄文檔（系統紀錄.md）。
-- 專案包的說明文件（general-package/ 底下 9 個檔案，含範例網頁 example.html，以及 sample/ 成品網頁樣品資料夾）。
+- 專案包的說明文件（general-package/ 底下 8 個檔案，以及 sample/ 成品網頁樣品資料夾）。
 
 ## 系統紀錄文檔（系統紀錄.md）
 
