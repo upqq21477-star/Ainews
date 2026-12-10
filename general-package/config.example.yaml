@@ -1,0 +1,348 @@
+# 設定檔範本（config.example.yaml）
+
+> 用法：把這個檔案複製一份，改名為 `config.yaml`，再把裡面的範例值換成你自己的。
+> 這個檔案裡全部都是假資料，不要照抄社團名字。絕對不要把帳號、密碼、token 寫進設定檔。
+
+```yaml
+# ================= 基本設定 =================
+
+# 你的顯示名稱（只是用來在頁面和文件上稱呼你，不會對外公開）
+user:
+  display_name: "範例使用者"
+  # 你的時區。每日排程、留存天數都用這個時區算。
+  timezone: "Asia/Taipei"
+  # 回報語言
+  language: "zh-TW"
+
+# ================= 存放模式 =================
+# 資料要放哪裡，二選一。兩種模式的整理、網頁、分頁、過濾功能都一樣，只是存放位置不同。
+storage:
+  # 可選：github（GitHub 模式）或 muse_local（Muse 資料夾模式）
+  mode: "github"
+  # GitHub 模式：資料放在你自己的 GitHub 儲存庫，方便交接給別的 AI；要有電腦、要先創一個儲存庫。
+  # Muse 資料夾模式：資料直接放在 Muse 自己的資料夾，不用 GitHub、不用創儲存庫，直接綁定臉書就能用。
+  # 下面 accounts.github 和 github 歸檔設定，只有 GitHub 模式才需要填；Muse 資料夾模式留空就好。
+
+# ================= 帳號鎖定 =================
+# 「鎖帳號」的意思：這個專案包綁定你自己的帳號，別人拿走設定檔也不能用你的帳號操作。
+# 「鎖 GitHub」的意思：綁定你自己的 GitHub 儲存庫，整理好的文件只會推到你指定的那一個。
+# 帳號綁定是在 Muse 的連線設定裡做的，不是在這個檔案裡寫密碼。
+accounts:
+  facebook:
+    # 填你的 Facebook 顯示名稱（只是標示用，真正連線要走 Muse 的 Facebook 連線流程）
+    display_name: "請填你的 Facebook 名稱"
+    # true：只允許這個帳號操作；換帳號要重新走一次連線和確認
+    locked: true
+  github:
+    # 只有 GitHub 模式需要填；Muse 資料夾模式不用填，留空就好
+    # 填你的 GitHub 帳號
+    username: "請填你的 GitHub 帳號"
+    # 填你的儲存庫（格式：帳號/儲存庫名稱）
+    repository: "請填你的 GitHub 帳號/你的儲存庫名稱"
+    branch: "main"
+    locked: true
+
+# ================= 三步設定嚮導 =================
+# 網頁上的設定是用「三步設定嚮導」帶著做的（見 SETUP.md 第三步）。
+# 點首頁的「教學」卡才開始，不會一開網址就自動跳出來。
+onboarding:
+  # true：嚮導第一步先偵測 Facebook 綁定，有綁好自動跳過，沒綁指示去綁定
+  detect_facebook_first: true
+  # true：嚮導第二步選存放模式；選 GitHub 模式時，嚮導裡有四步圖解教學
+  choose_storage_second: true
+  # true：嚮導第三步才是分頁設定
+  pages_setup_third: true
+  # true：每做完一步，嚮導自己偵測到、自動換到下一步，不用另外按「下一步」；
+  # 點錯地方停在原步，告訴使用者要點哪裡
+  auto_advance_on_action: true
+  # true：嚮導的標示和說明不能擋住操作，要點的按鈕一定點得到
+  guides_must_not_block: true
+
+# ================= 來源：社團與專頁（由偵測產生） =================
+# 來源名單是從你的 Facebook 偵測回來的完整名單：你參加的社團、你追蹤的專頁。
+# 設定檔裡的清單只是偵測結果的快照；每次打開設定，Muse 會自動重新偵測、更新，
+# 不用自己手動維護清單。名單看起來不全時，先按重新偵測。
+sources:
+  groups:
+    # 每一個社團一筆：name 是你認得的名字，url 是社團網址（給你自己對照用）
+    - name: "範例 AI 交流社團 A"
+      url: "https://facebook.com/groups/範例社團網址"
+    - name: "範例 AI 交流社團 B"
+      url: "https://facebook.com/groups/範例社團網址"
+    # 想加幾個社團就加幾筆，沒有上限。
+  followed_pages:
+    # 你追蹤中的專頁。注意：Facebook 不一定開放逐頁讀取專頁貼文，
+    # 追蹤專頁直接讀會被擋，讀不到的時候用首頁動態補抓（見 LIMITATIONS.md），
+    # 也可以用瀏覽器快照補抓（見下面的 snapshot 一節）。
+    - name: "範例 AI 專頁 A"
+    - name: "範例 AI 專頁 B"
+  # 首頁動態、世界大勢新聞也要納入
+  home_feed: true
+  world_news: true
+  # true：每次打開設定，自動重新偵測社團名單和追蹤名單並更新
+  redetect_on_settings_open: true
+
+# ================= 分類指示（第一次設定時先寫） =================
+# 第一次設定時還沒偵測過，要先寫好每個分類的指示，再跑完整偵測出推薦名單。
+# 指示寫給 AI 判讀用，白話寫就好：這個分類收哪些內容。
+category_guides:
+  # 範例：影音這個分類收攝影、電影製作、短劇、影片剪輯
+  - page_id: "ai-media"
+    instruction: "攝影、電影製作、短劇、影片剪輯、AI 生成影片和照片。"
+  # 範例：世界大勢收國際新聞、財經趨勢、重大社會事件
+  - page_id: "world"
+    instruction: "國際新聞、財經趨勢、重大社會事件、世界局勢變化。"
+  # 範例：搞笑收好笑、梗圖、幽默內容
+  - page_id: "funny"
+    instruction: "好笑、幽默、梗圖、讓人想笑的內容。"
+  # 範例：生活收日常應用、生活分享
+  - page_id: "life"
+    instruction: "日常生活應用、生活分享、實用小技巧。"
+
+# ================= 分頁：以社團為主、不篩選（已確認） =================
+# 預設分頁以社團區分：每個分頁勾選要出現哪些來源，那些來源的「全部文章」都會列出來，
+# 不要先用內容分類藏掉資訊。首頁動態、追蹤也各算一個來源。
+# 兩種挑法：by_source（勾選來源，列全部文章）、by_topic（照內容挑，不限來源）。
+pages:
+  - id: "all"
+    title: "全部"
+    # 全部來源的全部文章
+    pick_method: "by_source"
+    include_sources:
+      - "全部來源"
+    filter: "none"
+  - id: "ai-info"
+    title: "AI 資訊"
+    # 範例：勾選 8 個 AI 社團，那些社團的全部文章都會列出來
+    pick_method: "by_source"
+    include_sources:
+      - "範例 AI 交流社團 A"
+      - "範例 AI 交流社團 B"
+    filter: "none"
+  - id: "ai-media"
+    title: "AI 影音"
+    # 範例：勾選影音相關社團
+    pick_method: "by_source"
+    include_sources:
+      - "範例 AI 影音社團"
+    filter: "none"
+  - id: "life"
+    title: "生活"
+    # 範例：勾選生活相關社團
+    pick_method: "by_source"
+    include_sources:
+      - "範例生活運用社團"
+    filter: "none"
+  - id: "world"
+    title: "世界大勢"
+    # 照內容挑：所有屬於世界大勢的資訊都放進來，不限來源
+    pick_method: "by_topic"
+    topic: "world"
+    # 挑法說明，顯示在總覽卡片上
+    pick_description: "所有屬於世界大勢的資訊，不限來源。"
+    filter: "none"
+  - id: "funny"
+    title: "搞笑"
+    # 照好笑評分挑：貼文點讚人數、留言點讚人數、留言中「好笑」「笑」等內容共同評分，
+    # 分數高、加權高者往前排
+    pick_method: "by_topic"
+    topic: "funny"
+    pick_description: "依好笑評分從各來源挑，分數高的往前排。"
+    filter: "none"
+  - id: "other"
+    title: "其他"
+    # 專門放首頁動態篩選後剩下的資料：首頁動態貼文篩選後未歸進任何分頁的放這裡，不要漏掉
+    pick_method: "by_topic"
+    topic: "other"
+    pick_description: "首頁動態裡篩選後沒有歸進任何分頁的文章都放這裡。"
+    filter: "none"
+
+# ================= 推薦名單 =================
+# 嚮導第三步的分頁設定有兩種方式：自己選，或用推薦名單。
+recommendations:
+  # true：顯示「用推薦名單」選項；Muse 依照社團介紹和最近貼文、對照上面的分類指示配對
+  enabled: true
+  # true：推薦沒分到的來源列在「其他來源」，可以自己勾進任何分類，不會漏掉
+  allow_pick_remaining: true
+  # true：推薦沒分到的來源要有提醒
+  warn_unassigned: true
+
+# ================= 過濾：切換＋過濾按鍵 =================
+# 分頁旁邊有切換和過濾按鍵。勾選過濾後，「以後出現的文章」才會依需求過濾；
+# 已經在頁面上的文章不會被事後藏掉。
+# 過濾需求可以自訂：把你想要的條件寫成一句話或幾條指示，讓 AI 判讀。
+filters:
+  # 範例：只要 AI 資訊
+  - id: "ai-only"
+    title: "只要 AI 資訊"
+    enabled: false
+    # 自訂需求，寫給 AI 判讀的指示
+    instruction: "只留和 AI 工具、AI 模型、AI 應用有關的文章；和 AI 無關的不要。"
+  - id: "no-promo"
+    title: "不要業配推銷"
+    enabled: true
+    instruction: "不要廣告、業配、推銷、賣課的文章。"
+
+# 過濾模式：用「篩選的」要跳警報
+filter_mode:
+  # 可選：none（不篩選，預設）或 filtered（篩選）
+  mode: "none"
+  # 用篩選的時候，一定要跳警報，提醒可能會漏掉資訊、被錯誤過濾
+  warn_on_filtered: true
+  warning_text: "注意：現在是篩選模式，可能會漏掉資訊，也可能被錯誤過濾。想看全部內容請切回不篩選。"
+
+# ================= 送出決定 =================
+# 每則卡片回覆區有「送出這則」按鈕，就在留言框正下方，按了只送這一則；
+# 留／不留是自己的方框，排在送出按鈕後面，上面有說明。
+# 頁面底部保留「一次送出全部決定」，一次送全部。
+# 決定不用匯出：選好、寫好就會自動存起來，Muse 直接在對話裡讀得到。
+# 按讚、留言直接在臉書做，不走 GitHub；GitHub 只負責存資料。
+# 送出前先讀貼文確認還在，不在的直接標失敗，不跳同意卡。
+decisions:
+  submit_one_button: "送出這則"
+  submit_all_button: "一次送出全部決定"
+  export_needed: false
+  facebook_actions_via_github: false
+  check_post_exists_before_submit: true
+
+# ================= 設定面板說明 =================
+# 設定面板裡的每段說明都可以收起，預設收起、只剩「○○說明」一行，點了才展開；
+# 每段說明緊貼在各自的功能按鍵正下方，內容簡短、不重複。
+# 分頁卡裡的來源清單也可以收起，展開後照社團、追蹤專頁、其他來源的順序一列一個，
+# 每個有勾選框和一句說明（偵測推薦理由或社團介紹）。
+settings_ui:
+  help_notes_collapsible: true
+  help_notes_default_collapsed: true
+  help_notes_below_control: true
+  tab_source_list_collapsible: true
+  tab_source_list_group_order:
+    - "社團"
+    - "追蹤專頁"
+    - "其他來源"
+
+# ================= 首頁與總覽 =================
+homepage:
+  # 首頁三層分流：首頁只放廣告區和「教學」「總覽」兩張大圖卡；
+  # 點「總覽」先看到各分頁的大圖卡選單，點進分頁才看文章
+  three_level_flow: true
+  # 廣告區固定比例（寬：高），例如 32:17
+  ad_aspect_ratio: "32:17"
+  # 總覽分頁卡來源顯示：收合顯示幾行，最後一行是「全部 N 個來源...」（N 是實際總數、動態計算）
+  overview_sources_display:
+    collapsed_lines: 5
+    # 來源型分頁（AI 資訊、AI 影音、生活）：簡介行寫「內容來自社團：」
+    source_intro: "內容來自社團："
+    # 篩選型分頁（世界大勢、搞笑）：簡介行寫「內容來自篩選：」，不列全部來源，改寫一行「挑法：」
+    topic_intro: "內容來自篩選："
+    topic_show_pick_method: true
+  # 首頁廣告區（選填）：可以放一個創作者頻道廣告；廣告右下角要標灰色「廣告」二字。
+  # 訂閱人數是活的純文字（不是寫死在圖裡的數字），可以框選複製，點了不跳轉，每週更新一次。
+  ad:
+    enabled: false
+    label: "廣告"
+    subscriber_count_live_text: true
+    subscriber_count_update: "weekly"
+
+# ================= 每日排程 =================
+schedule:
+  # 第一次：抓資料（只抓、不發預覽，失敗或明顯缺漏才回報）
+  first_fetch: "00:00"
+  # 第二次：複查、整理、交付（讓使用者 08:00 前看得到）
+  recheck: "06:00"
+  # 資料窗口：前一整天 00:00 到當天 00:00（以你的時區算）
+  window: "前一整天 00:00-24:00"
+  # 先試行一個禮拜，再決定要不要繼續、調整或推上 GitHub
+  trial_until: "開始後第 7 天"
+
+# ================= 追蹤專頁瀏覽器快照 =================
+# 追蹤專頁直接讀 timeline 會被擋（403），改用瀏覽器不登入開專頁頁面補最近的貼文。
+# 不登入只能看到最近約 2 天、約 9 則貼文，舊文看不到；不要登入、不要硬繞。
+# 0 點做全套，6 點只補沒抓到的；快照到的貼文一樣去重、一樣過安全過濾。
+snapshot:
+  followed_pages_browser_snapshot: true
+  snapshot_days: 2
+  snapshot_max_posts: 9
+  full_snapshot_at: "00:00"
+  top_up_only_at: "06:00"
+  never_login: true
+
+# ================= 閉環驗證、篩選抽查、降級策略 =================
+# 0 點抓完對數量：每個社團各抓到幾則寫進快照，0 則註明是真的沒新貼文還是抓取失敗。
+# 6 點寫完 md 後回讀確認：每個分頁文檔都存在、不是空的，檔案裡的貼文數和快照對得上。
+# 快照失敗不要阻塞整個流程，只記數量和哪些來源沒抓到，整理要誠實寫哪些沒抓到。
+# 每天附 5 則被篩選掉的樣本，寫明被哪個分頁的篩選指示濾掉、原文是什麼，讓使用者抽查誤殺。
+# 當天貼文太多、時間不夠時，先在對話交整理預覽（重點摘要），再補 md，不要錯過 8 點。
+verification:
+  check_counts_after_fetch: true
+  read_back_md_after_write: true
+  snapshot_failure_non_blocking: true
+  filtered_out_samples_per_day: 5
+  degrade_to_preview_when_overloaded: true
+
+# ================= 留存與排序 =================
+retention:
+  # 主題在頁面上只留 7 天，超過就退場；每天更新往前推
+  days: 7
+  # 依更新日期排序，最新在最前面
+  sort_by: "更新日期"
+  order: "新到舊"
+  # 留言追蹤：一個話題從發文起追蹤留言 7 天，超過就不再追蹤
+  comment_tracking_days: 7
+  # 真刪門：第一次成功推上 GitHub 之前，退場只隱藏、不真刪；推通一次之後，真刪才開始
+  github_push_gate: true
+  # 真刪：發文超過 8 天（比顯示退場晚 1 天，確保已進過每日文檔）才真的刪除，連圖片和未送出的決定一起清掉；退場前一天提醒
+  true_delete_after_days: 8
+  remind_before_retire_days: 1
+
+# ================= GitHub 歸檔 =================
+# 只有 GitHub 模式適用；Muse 資料夾模式的資料本來就在 Muse 資料夾，
+# 對應結構見 github-structure.md「Muse 資料夾模式的對應結構」一節。
+github:
+  # 每一個分頁一個資料夾，不要全部混在一起（見 github-structure.md）
+  one_folder_per_page: true
+  # 試行期間不要自動推上 GitHub；先在對話裡看過、確認後再推
+  auto_push_during_trial: false
+  # 私人筆記與未選留內容不要推上 GitHub（公開儲存庫要注意）
+  push_private_notes: false
+  # 根目錄的系統紀錄文檔：分頁改名時記一筆（日期、舊名 → 新名），每天更新也記一筆（日期、幾份文檔、幾則）
+  system_log: "系統紀錄.md"
+
+# ================= 隱私標籤 =================
+# 會觸碰到隱私、安全的內容，在該則前面加 `🔒 隱私` 標籤，方便快速識別、上傳前快速消除。
+# 創作者資料不算隱私：公開社團裡發文者、創作者的姓名要保留，不要改泛稱。
+# 只有真正涉及私人安全的才改泛稱或刪除：受害者姓名、銀行對帳單這類財務文件、
+# 個人信箱／電話／個人 ID、帳號密碼。
+# 你自己的 AI 資訊紀錄、留言、爬文內容可以公開，完整版也可以推。
+privacy:
+  tag: "🔒 隱私"
+  keep_creator_names: true
+  generalize_or_delete_only:
+    - "受害者姓名"
+    - "銀行對帳單這類財務文件"
+    - "個人信箱／電話／個人 ID"
+    - "帳號密碼"
+  own_records_may_be_public: true
+
+# ================= 清理 =================
+# 設定面板最下方的「清理」分類：按下去先列清單、不動任何資料（退場貼文、孤兒圖片和決定、
+# 路徑問題），按「確認清理」才真的刪，刪完顯示清理報告（刪了幾則、幾張圖、幾筆決定、修了哪些問題）。
+# 清得到網頁資料庫的過期貼文、圖片、未送出的決定和孤兒資料；清不到 GitHub、本機原始快照、瀏覽器快取。
+cleanup:
+  preview_before_delete: true
+  report_after_cleanup: true
+  can_clean:
+    - "網頁資料庫的過期貼文、圖片、未送出的決定、孤兒資料"
+  cannot_clean:
+    - "GitHub 上的東西"
+    - "本機原始快照"
+    - "瀏覽器快取"
+
+# ================= 回報風格 =================
+report_style:
+  # 白話重點，少用專業術語和代碼
+  plain_language: true
+  # 說明功能、應用，以及他們說這些話代表什麼意思
+  explain_meaning: true
+  # 盡量附原始連結
+  include_source_links: true
+```

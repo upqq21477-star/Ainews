@@ -1,0 +1,7 @@
+# 本機工作檔案，不要推上 GitHub
+hidden_files/
+.src/
+meta.json
+ts-spaces/
+self_improvement/
+config.yaml
