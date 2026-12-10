@@ -12,7 +12,7 @@
 你的儲存庫名稱/
 ├── README.md                  # 入口說明：這個儲存庫是什麼、每日整理備份放哪裡、想建立自己的 Ainews 要看哪一份文件
 ├── 系統紀錄.md                 # 系統紀錄：更新、更名、每天更新各記一筆
-├── general-package/           # 通用版專案包（9 個檔案）
+├── general-package/           # 通用版專案包（9 個檔案＋sample/ 樣品資料夾）
 │   ├── README.md
 │   ├── SETUP.md
 │   ├── config.example.yaml
@@ -21,7 +21,8 @@
 │   ├── github-structure.md
 │   ├── LIMITATIONS.md
 │   ├── CHANGELOG.md
-│   └── example.html           # 範例網頁（靜態展示頁，全部假資料）
+│   ├── example.html           # 範例網頁（靜態展示頁，全部假資料）
+│   └── sample/                # 成品網頁樣品（多頁靜態複本，全部假資料，見 sample/README.md）
 │
 ├── AI資訊/
 │   ├── 2026-12-10-full.md         # 未篩選版（完整版）：全部收錄
@@ -53,6 +54,7 @@
 - 分頁資料夾的名字用分頁標題（空格去掉），不要用特殊符號。
 - GitHub 分頁文檔不用存圖，只記圖片網址就好（貼文附圖的直接網址或照片頁面連結）。圖片存在網頁就好，GitHub 永久備份沒有圖，要明說，不要假裝有。
 - 分頁改名時 GitHub 資料夾跟著改，並在根目錄的系統紀錄文檔記一筆（日期、舊名 → 新名）。
+- 分頁文檔由資料庫產生（v0.6）：分頁頁面「產生分頁文檔」按鈕直接從網頁資料庫產生完整版和篩選版 md，推 GitHub 的批次用同一份產出；文檔裡每則含固定編號、來源、主張、驗證依據與留言則數。
 
 ## Muse 資料夾模式的對應結構
 
@@ -60,7 +62,7 @@ Muse 資料夾模式不用 GitHub 儲存庫，但資料夾分法和上面 GitHub
 
 ```text
 Muse 資料夾/Ainews/
-├── general-package/           # 通用版專案包（9 個檔案），和整理檔案分開放，不要混在一起
+├── general-package/           # 通用版專案包（9 個檔案＋sample/ 樣品資料夾），和整理檔案分開放，不要混在一起
 │   ├── README.md
 │   ├── SETUP.md
 │   ├── config.example.yaml
@@ -69,7 +71,8 @@ Muse 資料夾/Ainews/
 │   ├── github-structure.md
 │   ├── LIMITATIONS.md
 │   ├── CHANGELOG.md
-│   └── example.html           # 範例網頁（靜態展示頁，全部假資料）
+│   ├── example.html           # 範例網頁（靜態展示頁，全部假資料）
+│   └── sample/                # 成品網頁樣品（多頁靜態複本，全部假資料，見 sample/README.md）
 │
 ├── AI資訊/
 │   ├── 2026-12-10-full.md         # 未篩選版（完整版）：全部收錄
@@ -100,7 +103,7 @@ Muse 資料夾/Ainews/
 
 - 每天的未篩選版和篩選版 md（按分頁資料夾分開放）。
 - 根目錄的系統紀錄文檔（系統紀錄.md）。
-- 專案包的說明文件（general-package/ 底下 9 個檔案，含範例網頁 example.html）。
+- 專案包的說明文件（general-package/ 底下 9 個檔案，含範例網頁 example.html，以及 sample/ 成品網頁樣品資料夾）。
 
 ## 系統紀錄文檔（系統紀錄.md）
 

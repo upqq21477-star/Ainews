@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ainews 成品樣品：AI 資訊分頁（假資料）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0b1220; color: #e8eef7; font-family: -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif; line-height: 1.6; }
+  a { color: #8fb8e8; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 16px 16px 48px; }
+  .samplebar { background: #3a2b00; border: 1px solid #f5b942; border-radius: 12px; padding: 10px 14px; font-size: 13px; color: #f5d9a0; margin-bottom: 16px; }
+  .samplebar a { color: #f5b942; }
+  .topnav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; font-size: 14px; }
+  .topnav .btn { background: #1d2b45; border: 1px solid #33415c; color: #e8eef7; border-radius: 999px; padding: 8px 14px; text-decoration: none; }
+  h1 { font-size: 22px; margin-bottom: 4px; }
+  .sub { font-size: 13px; color: #aebdd4; margin-bottom: 16px; }
+  .docbtn { display: block; width: 100%; background: #1d2b45; border: 1px solid #33415c; color: #e8eef7; border-radius: 10px; padding: 10px; font-size: 14px; text-align: center; margin-bottom: 12px; }
+  .docwin { background: #0f1830; border: 1px solid #33415c; border-radius: 12px; padding: 14px; margin-bottom: 20px; font-size: 14px; }
+  .docwin .tabs { display: flex; gap: 8px; margin-bottom: 10px; }
+  .docwin .tab { background: #1d2b45; border: 1px solid #33415c; border-radius: 999px; padding: 4px 12px; font-size: 13px; }
+  .docwin .tab.active { background: #f5b942; color: #1a1405; font-weight: 700; }
+  .docwin pre { background: #0b1220; border-radius: 8px; padding: 10px; font-size: 12px; color: #c4d0e4; overflow-x: auto; white-space: pre-wrap; }
+  .docwin .dl { display: inline-block; margin-top: 10px; background: #f5b942; color: #1a1405; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 700; }
+  .docwin .note { font-size: 12px; color: #8b98ad; margin-top: 8px; }
+  .card { background: #131d33; border: 1px solid #2b3a55; border-radius: 16px; padding: 16px; margin-bottom: 16px; }
+  .card h3 { font-size: 17px; line-height: 1.5; }
+  .card .brief { font-size: 14px; color: #c4d0e4; margin-top: 6px; }
+  .card .meta { font-size: 12px; color: #8b98ad; margin-top: 8px; }
+  .badge { display: inline-block; background: #1d4d2b; color: #7ddba0; border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 700; margin-top: 8px; }
+  .card .img { margin-top: 12px; border-radius: 12px; background: linear-gradient(135deg, #24405e, #3d5a73); height: 150px; display: flex; align-items: center; justify-content: center; color: #bcd0e6; font-size: 14px; }
+  .btns { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+  .btn { background: #1d2b45; border: 1px solid #33415c; color: #e8eef7; border-radius: 10px; padding: 10px; font-size: 14px; text-align: center; }
+  .btn.primary { background: #f5b942; color: #1a1405; border-color: #f5b942; font-weight: 700; }
+  .fulltext, .thread, .provenance { margin-top: 12px; font-size: 14px; background: #0f1830; border-radius: 10px; padding: 12px; }
+  .fulltext h4, .thread h4, .provenance h4 { font-size: 14px; color: #f5b942; margin: 8px 0 4px; }
+  .fulltext h4:first-child, .thread h4:first-child, .provenance h4:first-child { margin-top: 0; }
+  .thread .msg { margin-bottom: 8px; }
+  .thread .who { color: #f5b942; font-weight: 700; }
+  .thread .cid { font-size: 12px; color: #8b98ad; margin-left: 6px; }
+  .provenance .row { display: flex; gap: 8px; padding: 4px 0; border-top: 1px solid #22304a; }
+  .provenance .row:first-of-type { border-top: none; }
+  .provenance .k { min-width: 96px; color: #8b98ad; font-size: 13px; }
+  .provenance .v { color: #c4d0e4; }
+  .reply { margin-top: 12px; }
+  .reply textarea { width: 100%; background: #0f1830; border: 1px solid #33415c; border-radius: 10px; color: #e8eef7; padding: 10px; font-size: 14px; min-height: 64px; resize: vertical; }
+  .keepbox { margin-top: 12px; background: #0f1830; border: 1px solid #33415c; border-radius: 10px; padding: 12px; font-size: 14px; }
+  .keepbox .row { display: flex; gap: 8px; margin-top: 10px; }
+  .keepbox .opt { flex: 1; text-align: center; background: #1d2b45; border: 1px solid #33415c; border-radius: 999px; padding: 8px; font-size: 14px; }
+  .submitall { display: block; background: #f5b942; color: #1a1405; border-radius: 12px; padding: 14px; font-size: 15px; font-weight: 700; text-align: center; margin: 20px 0; }
+  footer { text-align: center; color: #8b98ad; font-size: 12px; margin-top: 32px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="samplebar">成品樣品 · 全部假資料 · AI 資訊分頁：第一則是展開的範例（全文、原文、留言串、來源履歷、回覆區都打開），下面兩則是平時收起的樣子。</div>
+  <div class="topnav">
+    <a class="btn" href="overview.html">← 回總覽</a>
+    <a class="btn" href="index.html">回首頁</a>
+  </div>
+  <h1>AI 資訊</h1>
+  <p class="sub">內容來自社團：範例 AI 交流社團 A、範例 AI 交流社團 B · 更新到最新：2026-12-10 06:00（範例時間）</p>
+
+  <div class="docbtn">📄 產生分頁文檔（v0.6 新功能）</div>
+  <div class="docwin">
+    <div class="tabs"><span class="tab active">完整版</span><span class="tab">篩選版</span></div>
+    <pre># AI 資訊 2026-12-10（完整版，範例）
+&lt;!-- 由資料庫產生：本頁 3 則，每則有固定編號 --&gt;
+
+## 範例 AI 交流社團 A
+
+### post-demo-0001｜範例貼文：AI 工具整理技巧分享
+- 來源：範例 AI 交流社團 A
+- 主張：整理技巧可以省下每天找資料的時間
+- 查證狀態：社群說法＋AI 簡評
+- 留言：23 則</pre>
+    <span class="dl">⬇ 下載完整版 md（範例）</span>
+    <p class="note">分頁文檔直接從網頁資料庫產生，不是另外寫一份；推 GitHub 的批次用同一份產出。文檔裡每則含固定編號、來源、主張、驗證依據與留言則數。</p>
+  </div>
+
+  <!-- 第一則：展開 -->
+  <div class="card">
+    <h3>範例貼文：AI 工具整理技巧分享</h3>
+    <p class="brief">這是一則範例貼文，示範每篇文章先顯示一個主題、後面一句簡述，點開才看全文。</p>
+    <div class="meta">範例 AI 交流社團 A · 2026-12-10 · 128 個反應 · 23 則留言 · <a href="#">原始連結（範例）</a></div>
+    <span class="badge">✓ 已歸檔（讀回確認在 2026-12-10 分頁文檔裡）</span>
+    <div class="img">🖼 範例圖片：直接顯示在卡片上，點圖看大圖</div>
+    <div class="btns">
+      <div class="btn">看全文</div>
+      <div class="btn">看原文</div>
+      <div class="btn">回覆／決定</div>
+    </div>
+    <div class="fulltext">
+      <h4>能做什麼</h4>
+      <p>這段是白話分段的全文範例：這篇文章講的東西可以拿來做什麼。</p>
+      <h4>用在哪裡</h4>
+      <p>什麼情況下會用到，寫在這裡。</p>
+      <h4>大家的話是什麼意思</h4>
+      <p>他們說這些話代表什麼意思，寫在這裡。</p>
+      <h4>分析：正確性、合理性、可行性</h4>
+      <p>沒辦法證實的部分會標明，不會寫成好像已經確定。</p>
+    </div>
+    <div class="thread">
+      <h4>原文與留言串</h4>
+      <div class="msg"><span class="who">範例發文者：</span>分享一個我每天用的整理技巧，步驟很簡單⋯⋯（範例原文）</div>
+      <div class="msg"><span class="who">範例留言者 A：</span>請問這個方法在手機上也可以用嗎？<span class="cid">post-demo-0001#c1</span></div>
+      <div class="msg"><span class="who">範例留言者 B：</span>可以，我昨天試過，步驟一樣。<span class="cid">post-demo-0001#c1r1</span></div>
+      <div class="msg"><span class="who">範例留言者 A：</span>謝謝，我再去試試看。<span class="cid">post-demo-0001#c2</span></div>
+    </div>
+    <div class="provenance">
+      <h4>來源履歷（v0.6 新功能）</h4>
+      <div class="row"><span class="k">固定編號</span><span class="v">post-demo-0001（範例編號；真的編號是 post-&lt;臉書貼文編號&gt;）</span></div>
+      <div class="row"><span class="k">來源</span><span class="v">社團「範例 AI 交流社團 A」</span></div>
+      <div class="row"><span class="k">抓進來的日期</span><span class="v">2026-12-10 00:00</span></div>
+      <div class="row"><span class="k">執行批次</span><span class="v">run-demo-2026-12-10</span></div>
+      <div class="row"><span class="k">規則版本</span><span class="v">v0.6</span></div>
+      <div class="row"><span class="k">分析方式</span><span class="v">AI 白話整理</span></div>
+      <div class="row"><span class="k">主要主張</span><span class="v">整理技巧可以省下每天找資料的時間</span></div>
+      <div class="row"><span class="k">查證狀態</span><span class="v">社群說法＋AI 簡評（還沒獨立查證）</span></div>
+      <div class="row"><span class="k">驗證依據</span><span class="v">留言者 B 說自己試過、步驟一樣；沒有其他來源佐證</span></div>
+    </div>
+    <div class="reply">
+      <textarea placeholder="例如：謝謝分享，這個做法很實用。（範例，不會真的送出）"></textarea>
+      <div class="btns">
+        <div class="btn primary">➤ 送出這則</div>
+      </div>
+      <p style="font-size:13px;color:#8b98ad;margin-top:8px">只送這一則，不會連其他則一起送。想一次送全部，用頁面最下面的「一次送出全部決定」。</p>
+    </div>
+    <div class="keepbox">
+      <b>留還是不留</b>
+      <p>按「留」，這則會留下來備份成永久紀錄；按「不留」，這則不留下來，7 天後會退場刪掉。還沒想好就先不要按，之後再決定也可以。</p>
+      <div class="row">
+        <div class="opt">留（備份成永久紀錄）</div>
+        <div class="opt">不留（7 天後退場刪掉）</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 第二則：收起 -->
+  <div class="card">
+    <h3>範例貼文：新模型使用心得</h3>
+    <p class="brief">這是第二則範例貼文，平時只顯示主題和一句簡述，三個區塊都收起來。</p>
+    <div class="meta">範例 AI 交流社團 B · 2026-12-10 · 86 個反應 · 12 則留言 · 固定編號 post-demo-0002</div>
+    <div class="btns">
+      <div class="btn">看全文</div>
+      <div class="btn">看原文</div>
+      <div class="btn">回覆／決定</div>
+    </div>
+  </div>
+
+  <!-- 第三則：收起，查證狀態尚未查證 -->
+  <div class="card">
+    <h3>範例貼文：聽說有個新工具很厲害</h3>
+    <p class="brief">這是第三則範例貼文，查證狀態是「尚未查證」，點開來源履歷會老實寫還沒查證。</p>
+    <div class="meta">範例 AI 交流社團 A · 2026-12-10 · 41 個反應 · 5 則留言 · 固定編號 post-demo-0003 · 查證狀態：尚未查證</div>
+    <div class="btns">
+      <div class="btn">看全文</div>
+      <div class="btn">看原文</div>
+      <div class="btn">回覆／決定</div>
+    </div>
+  </div>
+
+  <div class="submitall">一次送出全部決定（範例，不會真的送出）</div>
+
+  <footer>成品樣品（全部假資料）· Ainews 通用版專案包 general-package/sample/tab-ai-info.html</footer>
+</div>
+</body>
+</html>

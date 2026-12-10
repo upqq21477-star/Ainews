@@ -196,8 +196,9 @@ filter_mode:
 # 決定不用匯出：選好、寫好就會自動存起來，Muse 直接在對話裡讀得到。
 # 按讚、留言直接在臉書做，不走 GitHub；GitHub 只負責存資料。
 # 送出前先讀貼文確認還在，不在的直接標失敗，不跳同意卡。
-# 冪等性（v0.5）：每次對外操作（按讚、留言、推送）都要有一個固定 Action ID，
-# 記下操作狀態和結果識別碼；重試前先查證這次操作是不是已經成功了，結果不明的停下來查證，不要盲目重試。
+# 冪等性（v0.5 規則＋v0.6 資料底座）：每次對外操作（按讚、留言、推送）都要有一個固定 Action ID，
+# 記下操作狀態和結果識別碼，寫進資料模型；已處理完的批次拒絕重跑；重試前先查證這次操作是不是已經成功了，
+# 結果不明的停下來查證，不要盲目重試。
 decisions:
   submit_one_button: "送出這則"
   submit_all_button: "一次送出全部決定"
@@ -206,6 +207,37 @@ decisions:
   check_post_exists_before_submit: true
   action_id_per_operation: true
   verify_before_retry: true
+
+# ================= 資料底座（v0.6） =================
+# 每則貼文、留言、決定、操作都有固定不變的 ID，跨日追蹤、去重、重新分析都用同一個 ID 對帳。
+# 網頁資料庫是唯一權威來源；每日分頁文檔由資料庫產生，推 GitHub 的批次用同一份產出。
+data_model:
+  # true：每則貼文有固定編號（有臉書貼文編號的用 post-<編號>，沒有的用原文連結算出）
+  stable_post_id: true
+  # 留言固定編號：貼文編號#c1、回覆 #c1r1；決定跟著貼文編號走
+  stable_comment_id: true
+  # 資料模型包含的表：來源、貼文、留言、快照、執行批次、主張與驗證依據、決定、外部操作、歸檔證明
+  tables:
+    - "sources"
+    - "posts"
+    - "comments"
+    - "snapshots"
+    - "runs"
+    - "claims"
+    - "decisions"
+    - "actions"
+    - "archives"
+  # true：每則記錄來源履歷（來源、快照、執行批次、篩選規則版本、分析方式、驗證依據、查證狀態）
+  provenance_per_item: true
+  # 查證狀態分級：已查證 / 社群說法＋AI 簡評 / 尚未查證；沒辦法證實的要標明
+  verification_levels:
+    - "已查證"
+    - "社群說法＋AI 簡評"
+    - "尚未查證"
+  # true：分頁文檔由資料庫產生（分頁頁面「產生分頁文檔」按鈕），完整版和篩選版都可下載
+  markdown_generated_from_database: true
+  # true：既有資料在發佈後自動回填一次，第二次執行不重複產生
+  backfill_existing_data_once: true
 
 # ================= 設定面板說明 =================
 # 設定面板裡的每段說明都可以收起，預設收起、只剩「○○說明」一行，點了才展開；

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ainews 成品樣品：設定面板（假資料）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0b1220; color: #e8eef7; font-family: -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif; line-height: 1.6; }
+  a { color: #8fb8e8; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 16px 16px 48px; }
+  .samplebar { background: #3a2b00; border: 1px solid #f5b942; border-radius: 12px; padding: 10px 14px; font-size: 13px; color: #f5d9a0; margin-bottom: 16px; }
+  .samplebar a { color: #f5b942; }
+  .topnav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; font-size: 14px; }
+  .topnav .btn { background: #1d2b45; border: 1px solid #33415c; color: #e8eef7; border-radius: 999px; padding: 8px 14px; text-decoration: none; }
+  h1 { font-size: 22px; margin-bottom: 4px; }
+  .sub { font-size: 13px; color: #aebdd4; margin-bottom: 16px; }
+  .cat { background: #131d33; border: 1px solid #2b3a55; border-radius: 16px; padding: 16px; margin-bottom: 16px; font-size: 14px; }
+  .cat h2 { font-size: 16px; margin-bottom: 8px; }
+  .cat h2 .state { font-size: 12px; color: #8b98ad; font-weight: 400; margin-left: 8px; }
+  .row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid #22304a; color: #c4d0e4; }
+  .row .val { color: #8b98ad; text-align: right; }
+  .helpnote { margin-top: 8px; font-size: 13px; color: #8b98ad; }
+  .helpnote b { color: #c4d0e4; }
+  .helpnote .body { margin-top: 4px; color: #aebdd4; }
+  .tabcard { margin-top: 12px; background: #0f1830; border: 1px solid #33415c; border-radius: 12px; padding: 12px; }
+  .tabcard label { font-size: 13px; color: #8b98ad; display: block; margin-bottom: 4px; }
+  .tabcard input[type="text"], .tabcard textarea { width: 100%; background: #131d33; border: 1px solid #33415c; border-radius: 8px; color: #e8eef7; padding: 8px 10px; font-size: 14px; }
+  .srclist { margin-top: 10px; }
+  .srclist .group { font-size: 13px; color: #f5b942; margin: 8px 0 4px; }
+  .srclist .src { display: flex; gap: 8px; align-items: flex-start; padding: 4px 0; font-size: 14px; }
+  .srclist .src input { margin-top: 4px; }
+  .srclist .src small { display: block; font-size: 12px; color: #8b98ad; }
+  .btn { display: block; width: 100%; background: #f5b942; color: #1a1405; border: none; border-radius: 10px; padding: 10px; font-size: 14px; font-weight: 700; text-align: center; margin-top: 12px; }
+  .btn.ghost { background: #1d2b45; color: #e8eef7; border: 1px solid #33415c; font-weight: 400; }
+  .report { margin-top: 10px; font-size: 13px; color: #c4d0e4; background: #0f1830; border-radius: 8px; padding: 10px; }
+  footer { text-align: center; color: #8b98ad; font-size: 12px; margin-top: 32px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="samplebar">成品樣品 · 全部假資料 · 設定面板：右上角齒輪（32px）點開。每段說明都可以收起，收起後只剩「○○說明」一行。</div>
+  <div class="topnav">
+    <a class="btn" href="index.html">← 回樣品首頁</a>
+    <a class="btn" href="overview.html">← 回總覽</a>
+  </div>
+  <h1>⚙ 設定</h1>
+  <p class="sub">設定面板照固定順序分分類，每個分類都能收起／展開；帳號與 GitHub 是唯讀綁定值。</p>
+
+  <div class="cat">
+    <h2>帳號與連結 <span class="state">（唯讀，不要做成可編輯輸入框）</span></h2>
+    <div class="row"><span>Facebook</span><span class="val">已綁定：範例使用者</span></div>
+    <div class="row"><span>GitHub</span><span class="val">範例儲存庫</span></div>
+    <div class="helpnote"><b>帳號說明 ▸</b><span class="body">（收起時只剩這一行；點了才展開。帳號綁定在 Muse 的連線設定裡做，不是在這裡寫密碼。）</span></div>
+  </div>
+
+  <div class="cat">
+    <h2>GitHub 備份 <span class="state">（GitHub 模式才用）</span></h2>
+    <div class="row"><span>儲存庫</span><span class="val">範例儲存庫（唯讀）</span></div>
+    <div class="row"><span>儲存方式</span><span class="val">GitHub 模式</span></div>
+    <div class="helpnote"><b>儲存方式說明 ▸</b><span class="body">（收起時只剩這一行。兩種模式功能一樣，只是存放位置不同；選錯之後可以換。）</span></div>
+  </div>
+
+  <div class="cat">
+    <h2>分頁與分類</h2>
+    <div class="tabcard">
+      <label>分頁名稱</label>
+      <input type="text" value="AI 資訊" readonly>
+      <label style="margin-top:10px">指示（寫給 AI 判讀：一句話說這個分頁收什麼）</label>
+      <textarea rows="2" readonly>AI 相關討論、議題、工具、方法，例如模型、提示詞、應用分享。</textarea>
+      <div class="helpnote"><b>指示說明 ▸</b><span class="body">（收起時只剩這一行。改指示會先掃實際貼文、拼一句建議指示問你改不改，確認後才存檔。）</span></div>
+      <div class="srclist">
+        <div style="font-size:14px;margin-top:8px">社團清單 已選 4 個 ▾（點了收起）</div>
+        <div class="group">社團</div>
+        <div class="src"><input type="checkbox" checked disabled><span>☑ 範例 AI 交流社團 A<small>推薦理由：最近貼文多是 AI 工具討論</small></span></div>
+        <div class="src"><input type="checkbox" checked disabled><span>☑ 範例 AI 交流社團 B<small>社團介紹：AI 應用交流</small></span></div>
+        <div class="group">追蹤專頁</div>
+        <div class="src"><input type="checkbox" checked disabled><span>☑ 範例 AI 專頁 A<small>推薦理由：過去貼文是 AI 教學</small></span></div>
+        <div class="src"><input type="checkbox" checked disabled><span>☑ 範例 AI 專頁 B<small>推薦理由：過去貼文是 AI 工具分享</small></span></div>
+        <div class="group">其他來源</div>
+        <div class="src"><input type="checkbox" disabled><span>☐ 首頁動態<small>照內容走，不固定歸某一頁</small></span></div>
+      </div>
+    </div>
+    <div class="btn ghost">＋ 新增分頁</div>
+    <div class="helpnote"><b>新增分頁說明 ▸</b><span class="body">（收起時只剩這一行。新增分頁時指示沒填不能送出。）</span></div>
+  </div>
+
+  <div class="cat">
+    <h2>過濾</h2>
+    <div class="row"><span>只要 AI 資訊</span><span class="val">關</span></div>
+    <div class="row"><span>不要業配推銷</span><span class="val">開</span></div>
+    <div class="helpnote"><b>過濾說明 ▸</b><span class="body">（收起時只剩這一行。用篩選的時候要跳警報：可能會漏掉資訊、被錯誤過濾。）</span></div>
+    <div class="helpnote"><b>AI 過濾說明 ▸</b><span class="body">（收起時只剩這一行。被濾掉的文章不會被刪掉，還在「全部」頁。）</span></div>
+  </div>
+
+  <div class="cat">
+    <h2>清理</h2>
+    <p style="font-size:14px;color:#c4d0e4">按下去先列清單、不動任何資料；按「確認清理」才真的刪，刪完顯示清理報告。</p>
+    <div class="btn ghost">清理：先列出要清的項目</div>
+    <div class="helpnote"><b>清理說明 ▸</b><span class="body">（收起時只剩這一行。清得到網頁資料庫的過期貼文、圖片、未送出的決定和孤兒資料；清不到 GitHub、本機原始快照、瀏覽器快取。）</span></div>
+    <div class="report">上次自動清理報告（範例）：2026-12-10，刪貼文 0 則、刪圖 0 張、刪決定 0 筆。<br>真刪狀態（範例）：已歸檔標記逐筆確認中；沒確認到的只隱藏、不真刪。</div>
+  </div>
+
+  <div class="btn">儲存設定（分頁、過濾）</div>
+
+  <footer>成品樣品（全部假資料）· Ainews 通用版專案包 general-package/sample/settings.html</footer>
+</div>
+</body>
+</html>
