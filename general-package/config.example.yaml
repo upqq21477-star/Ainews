@@ -357,8 +357,8 @@ retention:
 github:
   # 每一個分頁一個資料夾，不要全部混在一起（見 github-structure.md）
   one_folder_per_page: true
-  # 試行期間不要自動推上 GitHub；先在對話裡看過、確認後再推
-  auto_push_during_trial: false
+  # 試行期間也自動推上 GitHub：每天 06:00 複查完成、文檔對帳無誤後自動推
+  auto_push_during_trial: true
   # 私人筆記不要推上 GitHub（公開儲存庫要注意）。
   # 三種生命週期不要混在一起：每日備份是全部內容公開備份（使用者已同意）；
   # 留／不留只決定網頁上的永久紀錄，不影響每日備份的內容；私人筆記永遠不推。
