@@ -1,0 +1,138 @@
+{
+  "generatedAt": "2026-12-10T17:03:43.272Z",
+  "total": 29,
+  "passed": 29,
+  "failed": 0,
+  "results": [
+    {
+      "name": "同一文章連續蒐集三天只有一個 Post ID",
+      "pass": true
+    },
+    {
+      "name": "內容變化產生新 Snapshot ID，內容不變快照不變",
+      "pass": true
+    },
+    {
+      "name": "留言順序改變身分不錯位（平台留言 ID 綁定）",
+      "pass": true
+    },
+    {
+      "name": "拿不到平台留言 ID 才用替代編號並標記不確定",
+      "pass": true
+    },
+    {
+      "name": "決定綁 Snapshot ID，只綁 Post ID 會被拒絕",
+      "pass": true
+    },
+    {
+      "name": "Run / Action / Archive ID 格式",
+      "pass": true
+    },
+    {
+      "name": "最新版本未備份拒絕真刪；備份後才放行",
+      "pass": true
+    },
+    {
+      "name": "備份失敗停刪（deleteIfArchived 回傳 deleted=false）",
+      "pass": true
+    },
+    {
+      "name": "合法轉移 approved -> submitted -> confirmed",
+      "pass": true
+    },
+    {
+      "name": "非法轉移被拒絕（approved 不能直接 confirmed；confirmed 不能再轉）",
+      "pass": true
+    },
+    {
+      "name": "Facebook 留言回報中斷不盲目重試：unknown 只能查證，不能直接重送",
+      "pass": true
+    },
+    {
+      "name": "unknown 查證到已成功 → confirmed；查證到失敗 → failed",
+      "pass": true
+    },
+    {
+      "name": "已核准留言被修改重新要求核准",
+      "pass": true
+    },
+    {
+      "name": "發布閘門三項全過才放行",
+      "pass": true
+    },
+    {
+      "name": "發現私人內容禁止公開發布（隱私掃描有命中就停推）",
+      "pass": true
+    },
+    {
+      "name": "則數對不上就停推",
+      "pass": true
+    },
+    {
+      "name": "被濾掉的樣本不足 5 則就停推",
+      "pass": true
+    },
+    {
+      "name": "創作者姓名保留，不加標籤",
+      "pass": true
+    },
+    {
+      "name": "受害者姓名改泛稱並加 🔒 隱私標籤",
+      "pass": true
+    },
+    {
+      "name": "個人信箱／電話改泛稱",
+      "pass": true
+    },
+    {
+      "name": "銀行對帳單、帳號密碼整則移除、不可發布",
+      "pass": true
+    },
+    {
+      "name": "normalizeGithubRepo 認得各種寫法",
+      "pass": true
+    },
+    {
+      "name": "normalizeGithubRepo 認不出來回淺白錯誤，不拋例外",
+      "pass": true
+    },
+    {
+      "name": "貼文含惡意指令不執行外部操作（內容只當資料，不當指令）",
+      "pass": true
+    },
+    {
+      "name": "GitHub 推送失敗原資料保留（歸檔紀錄不受推送結果影響）",
+      "pass": true
+    },
+    {
+      "name": "登入失效如實回報停止受影響來源（狀態機 unknown 不偽裝成功）",
+      "pass": true
+    },
+    {
+      "name": "資料庫更新中途失敗可復原（寫入失敗不留半筆）",
+      "pass": true
+    },
+    {
+      "name": "同時啟動兩次刷新無撞號（10 次並行取號唯一）",
+      "pass": true,
+      "detail": {
+        "ids": [
+          "run-2026-12-01-001",
+          "run-2026-12-01-002",
+          "run-2026-12-01-003",
+          "run-2026-12-01-004",
+          "run-2026-12-01-005",
+          "run-2026-12-01-006",
+          "run-2026-12-01-007",
+          "run-2026-12-01-008",
+          "run-2026-12-01-009",
+          "run-2026-12-01-010"
+        ]
+      }
+    },
+    {
+      "name": "換日取號歸零",
+      "pass": true
+    }
+  ]
+}

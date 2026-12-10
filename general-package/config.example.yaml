@@ -211,14 +211,49 @@ decisions:
   action_id_per_operation: true
   verify_before_retry: true
 
-# ================= 資料底座（v0.6） =================
+# ================= 核准綁定（v0.7，規則見 rules.md） =================
+# 每一次核准綁定四件事：用哪個帳號、目標文章（Post ID 加 Snapshot ID）、留言內容全文、操作類型。
+# 核准後改了留言文字、換了目標或操作類型，原核准失效，要重新核准。
+# 長期授權和單次核准要分清楚：每日文檔推 GitHub 是長期授權，每天 06:00 複查完成、對帳無誤後自動推；
+# Facebook 按讚、留言是單次核准，每一次都要使用者另外同意。
+approvals:
+  # true：核准綁定帳號、目標文章、留言內容全文、操作類型
+  bind_account_target_content_operation: true
+  # true：核准後改了留言文字，原核准失效，要重新核准
+  reapprove_after_content_change: true
+  # true：Facebook 按讚、留言每次都要另外同意（單次核准）
+  facebook_each_time: true
+  # true：每日文檔推 GitHub 是長期授權，06:00 複查完成、對帳無誤後自動推
+  github_daily_docs_long_term_authorized: true
+
+# ================= 發布閘門（v0.7，規則見 rules.md） =================
+# 06:00 推送上 GitHub 之前先跑檢查清單：隱私標籤掃描結果、則數對帳、當天被篩選掉的 5 則樣本。
+# 檢查結果寫進執行紀錄；沒通過就停推、留待使用者看。閘門是檢查、不是停用自動推。
+publish_gate:
+  enabled: true
+  check_before_push_at: "06:00"
+  checks:
+    - "privacy_tag_scan"
+    - "count_reconciliation"
+    - "filtered_out_samples_5"
+  write_result_to_run_log: true
+  stop_push_on_failure: true
+  gate_is_check_not_disable_auto_push: true
+
+# ================= 資料底座（v0.6，v0.7 修訂，規則見 rules.md） =================
 # 每則貼文、留言、決定、操作都有固定不變的 ID，跨日追蹤、去重、重新分析都用同一個 ID 對帳。
 # 網頁資料庫是唯一權威來源；每日分頁文檔由資料庫產生，推 GitHub 的批次用同一份產出。
 data_model:
-  # true：每則貼文有固定編號（有臉書貼文編號的用 post-<編號>，沒有的用原文連結算出）
+  # 規則版本：v0.7.0（見 rules.md）
+  rules_version: "v0.7.0"
+  # true：Post ID 永久不變（有臉書貼文編號的用 post-<編號>，沒有的用原文連結算出），不含日期、不加日期尾巴
   stable_post_id: true
-  # 留言固定編號：貼文編號#c1、回覆 #c1r1；決定跟著貼文編號走
+  # true：內容每次變化另外產生 Snapshot ID（Post ID 加抓取日期、再加當次內容雜湊）；決定、歸檔、刪除都綁 Snapshot ID
+  snapshot_id_per_content_change: true
+  # 留言用平台給的留言 ID；拿不到才用替代編號（貼文編號#c1、回覆 #c1r1），並標記編號不確定
   stable_comment_id: true
+  # true：分頁歸屬保留原始分類、當前分類、修正歷史；不要用「第一次寫定就不再改」鎖死分類
+  keep_category_original_current_history: true
   # 資料模型包含的表：來源、貼文、留言、快照、執行批次、主張與驗證依據、決定、外部操作、歸檔證明
   tables:
     - "sources"
@@ -356,9 +391,10 @@ retention:
 github:
   # 每一個分頁一個資料夾，不要全部混在一起（見 github-structure.md）
   one_folder_per_page: true
-  # 試行期間也自動推上 GitHub：每天 06:00 複查完成、文檔對帳無誤後自動推
+  # 試行期間也自動推上 GitHub：每天 06:00 複查完成、文檔對帳無誤後自動推；
+  # 推送前先跑發布閘門（見上面的 publish_gate）：隱私標籤掃描、則數對帳、被濾掉的 5 則樣本，沒通過就停推
   auto_push_during_trial: true
-  # 私人筆記不要推上 GitHub（公開儲存庫要注意）。
+  # 私人筆記、原始快照、未經處理的私人內容不要推上 GitHub（公開儲存庫要注意）。
   # 三種生命週期不要混在一起：每日備份是全部內容公開備份（使用者已同意）；
   # 留／不留只決定網頁上的永久紀錄，不影響每日備份的內容；私人筆記永遠不推。
   push_private_notes: false

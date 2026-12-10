@@ -1,0 +1,5 @@
+{"ts":"2026-12-01T00:05:00+08:00","run_id":"run-2026-12-01-001","event":"run_started","source":"fake-group-a","detail":"daily collect started"}
+{"ts":"2026-12-01T00:06:12+08:00","run_id":"run-2026-12-01-001","event":"snapshot_created","post_id":"post-000001","snapshot_id":"post-000001@2026-12-01#0123456789abcdef","detail":"content hash recorded"}
+{"ts":"2026-12-01T00:07:00+08:00","run_id":"run-2026-12-01-001","event":"privacy_scan","scanned":3,"flagged":1,"detail":"1 item tagged 🔒 隱私, redacted before publish"}
+{"ts":"2026-12-01T00:08:30+08:00","run_id":"run-2026-12-01-001","event":"publish_gate","allow_publish":false,"blocked_by":["privacy-scan"],"detail":"gate blocked, no publish attempted"}
+{"ts":"2026-12-01T00:09:00+08:00","run_id":"run-2026-12-01-001","event":"run_finished","status":"done","detail":"gate blocked publish; archive kept locally"}

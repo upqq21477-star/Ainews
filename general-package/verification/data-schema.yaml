@@ -1,0 +1,96 @@
+# data-schema.yaml — v0.7 資料表、欄位、約束定義（參考實作對照用）
+
+# 約定：Post ID 永久不變；Snapshot ID = postId@YYYY-MM-DD#hash前16碼；
+# 決定、歸檔、刪除都綁 Snapshot ID，不只綁 Post ID。
+
+tables:
+  posts:
+    description: 貼文（同一貼文永遠一筆）
+    primary_key: post_id
+    fields:
+      - { name: post_id, type: string, pattern: "^post-\\d{6}$", note: "永久不變，不含日期" }
+      - { name: source, type: string, note: "來源社團／專頁／首頁" }
+      - { name: author, type: string, note: "創作者姓名保留（公開發文）" }
+      - { name: url, type: string }
+      - { name: first_seen_date, type: date }
+    constraints:
+      - "post_id 唯一，蒐集幾次都不產生新 post_id"
+
+  snapshots:
+    description: 貼文快照（每次內容變化一筆）
+    primary_key: snapshot_id
+    fields:
+      - { name: snapshot_id, type: string, pattern: "^post-\\d{6}@\\d{4}-\\d{2}-\\d{2}#[0-9a-f]{16}$" }
+      - { name: post_id, type: string, foreign_key: posts.post_id }
+      - { name: collected_date, type: date }
+      - { name: content_hash, type: string, pattern: "^[0-9a-f]{64}$", note: "SHA-256，內容雜湊綁定" }
+      - { name: content, type: text }
+    constraints:
+      - "(post_id, collected_date, content_hash) 唯一"
+      - "同一內容＋同一天不產生重複快照"
+
+  comments:
+    description: 留言
+    primary_key: comment_id
+    fields:
+      - { name: comment_id, type: string, note: "平台留言 ID 為準：cmt-<平台ID>；拿不到才用 cmt-fallback-<編號>" }
+      - { name: post_id, type: string, foreign_key: posts.post_id }
+      - { name: snapshot_id, type: string, foreign_key: snapshots.snapshot_id }
+      - { name: author, type: string }
+      - { name: text, type: text }
+      - { name: uncertain, type: boolean, note: "替代編號時為 true，身分可能錯位，須標記" }
+      - { name: display_order, type: integer, note: "顯示順序，不參與身分識別" }
+    constraints:
+      - "身分以 comment_id 認，不以順序認"
+
+  archives:
+    description: 歸檔證明
+    primary_key: archive_id
+    fields:
+      - { name: archive_id, type: string }
+      - { name: snapshot_id, type: string, foreign_key: snapshots.snapshot_id }
+      - { name: content_hash, type: string, pattern: "^[0-9a-f]{64}$" }
+      - { name: archived_at, type: timestamp }
+    constraints:
+      - "刪除前檢查：要刪版本的 content_hash 必須已在 archives 裡，舊版本證明不能授權刪新版本"
+
+  actions:
+    description: 外部操作（按讚／留言／留／不留），見 state-machine.md
+    primary_key: action_id
+    fields:
+      - { name: action_id, type: string, pattern: "^run-\\d{4}-\\d{2}-\\d{2}-\\d{3}-act-\\d{3}$" }
+      - { name: run_id, type: string, foreign_key: runs.run_id }
+      - { name: account, type: string, note: "核准綁定帳號" }
+      - { name: post_id, type: string, foreign_key: posts.post_id }
+      - { name: snapshot_id, type: string, foreign_key: snapshots.snapshot_id }
+      - { name: type, type: string, enum: [like, comment, keep, drop] }
+      - { name: comment_text, type: text, nullable: true }
+      - { name: comment_hash, type: string, nullable: true, note: "核准後改文字 → 雜湊變了 → 重新核准" }
+      - { name: state, type: string, enum: [approved, submitted, confirmed, failed, unknown] }
+      - { name: history, type: json, note: "每次轉移留時間戳與備註" }
+    constraints:
+      - "state 轉移只允許 state-machine.md 的合法轉移"
+      - "unknown 不能直接轉 submitted（不盲目重試）"
+
+  runs:
+    description: 執行批次（取號唯一、不撞號）
+    primary_key: run_id
+    fields:
+      - { name: run_id, type: string, pattern: "^run-\\d{4}-\\d{2}-\\d{2}-\\d{3}$" }
+      - { name: date, type: date }
+      - { name: seq, type: integer, note: "當日序號，換日歸零；取號用檔案鎖排隊" }
+      - { name: status, type: string, enum: [running, done, interrupted, stopped] }
+
+  publish_gates:
+    description: 發布閘門檢查結果（任一項不過就停推）
+    primary_key: [run_id, checked_at]
+    fields:
+      - { name: run_id, type: string, foreign_key: runs.run_id }
+      - { name: privacy_scanned, type: integer }
+      - { name: privacy_flagged, type: integer, note: "必須為 0 才放行" }
+      - { name: collected, type: integer }
+      - { name: published, type: integer }
+      - { name: filtered, type: integer, note: "collected 必須等於 published + filtered" }
+      - { name: filtered_sample_count, type: integer, note: "必須為 5，且每則有理由" }
+      - { name: allow_publish, type: boolean }
+      - { name: blocked_by, type: json }
