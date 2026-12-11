@@ -244,8 +244,8 @@ publish_gate:
 # 每則貼文、留言、決定、操作都有固定不變的 ID，跨日追蹤、去重、重新分析都用同一個 ID 對帳。
 # 網頁資料庫是唯一權威來源；每日分頁文檔由資料庫產生，推 GitHub 的批次用同一份產出。
 data_model:
-  # 規則版本：v0.7.0（見 rules.md）
-  rules_version: "v0.7.0"
+  # 規則版本：v0.8.0（見 rules.md）
+  rules_version: "v0.8.0"
   # true：Post ID 永久不變（有臉書貼文編號的用 post-<編號>，沒有的用原文連結算出），不含日期、不加日期尾巴
   stable_post_id: true
   # true：內容每次變化另外產生 Snapshot ID（Post ID 加抓取日期、再加當次內容雜湊）；決定、歸檔、刪除都綁 Snapshot ID
@@ -278,8 +278,8 @@ data_model:
   backfill_existing_data_once: true
 
 # ================= 設定面板說明 =================
-# 設定面板裡的每段說明都可以收起，預設收起、只剩「○○說明」一行，點了才展開；
-# 每段說明緊貼在各自的功能按鍵正下方，內容簡短、不重複。
+# 說明按鍵只留黃色圓形「？」，緊接著要被說明的主題，點開是可移動式彈窗，
+# 點旁邊空白處或右上叉叉關閉；每段說明縮成一句話，內容簡短、不重複。
 # 分頁卡裡的來源清單也可以收起，展開後照社團、追蹤專頁、其他來源的順序一列一個，
 # 每個有勾選框和一句說明（偵測推薦理由或社團介紹）。
 settings_ui:
@@ -291,6 +291,56 @@ settings_ui:
     - "社團"
     - "追蹤專頁"
     - "其他來源"
+
+# ================= 更新按鈕與回上一頁（v0.8） =================
+# 「更新到最新」按鈕和更新說明全站只剩總覽最下面一次（分頁卡和「新增分頁」之後），
+# 各分頁頁首的重複按鈕、狀態列和說明段全部拿掉；更新說明預設收起，點開才看全文。
+# 右上齒輪正下方有一顆半圓弧箭頭的「回上一頁」圓形按鈕，按一次退一層，不跳首頁；首頁時不顯示。
+# 換層不再往瀏覽紀錄塞紀錄；目前位置存起來，重新整理或重開回到同一頁。
+overview_update:
+  update_button_only_in_overview_bottom: true
+  update_help_default_collapsed: true
+  back_button_under_settings_gear: true
+  back_button_icon: "半圓弧箭頭"
+  back_one_level_per_tap: true
+  no_history_push_on_navigate: true
+  restore_position_on_reload: true
+
+# ================= 圖片／影片通用管線（v0.8） =================
+# 0 點抓新貼文同一趟完成判斷有圖／影片、分類與抓圖；抓圖在網頁內部跑，失敗重試 3 次，
+# 仍失敗自動降級給原始貼文連結。分類：搞笑優先；AI 影音只收「如何製作」類；
+# 判不出來的留異常清單，早上 8 點只報例外。影片抓封面圖直接顯示。
+# 0 點快照補媒體欄位（照片連結、影片連結、影片封面縮圖、YouTube 連結、轉貼原始貼文），
+# 刷新與 6 點複查改讀快照，不再逐則重探。
+# 背景更新不打斷閱讀：新內容先在頁頂出橫幅，按「顯示最新內容」才換清單並停在原本那則。
+media_pipeline:
+  generic_image_pipeline: true
+  fetch_images_inside_web: true
+  retry_times: 3
+  fallback_to_original_post_link: true
+  funny_first: true
+  ai_video_only_how_to_make: true
+  video_cover: true
+  snapshot_media_fields: true
+  refresh_reads_snapshot: true
+  background_update_banner: true
+
+# ================= 檢查系統（v0.8） =================
+# 設定→清理分類的「檢查系統」按鍵：背景跑檢查，只讀不刪改，結果分三區：
+# 可清的垃圾、要修的問題、要改短的路徑（繞路呼叫改直接呼叫，淘汰路徑沒人依賴才能刪）。
+# 實例：runCleanup 直接用 scanCleanup 算好的退場清單刪；刪 cleanupRetiredItems、alignTabAssignment；
+# applyDefaultTabs 保留（第一次發佈用）。檢查誤報先核對再刪，不要刪活設定。
+system_check:
+  three_zones:
+    - "可清的垃圾"
+    - "要修的問題"
+    - "要改短的路徑"
+  shorten_detour_calls: true
+  delete_unused_actions:
+    - "cleanupRetiredItems"
+    - "alignTabAssignment"
+  keep_apply_default_tabs: true
+  verify_before_delete: true
 
 # ================= 首頁與總覽 =================
 homepage:
@@ -384,6 +434,26 @@ retention:
   # 真刪：發文超過 8 天（比顯示退場晚 1 天，確保已進過每日文檔）才真的刪除，連圖片和未送出的決定一起清掉；退場前一天提醒
   true_delete_after_days: 8
   remind_before_retire_days: 1
+  # 長期追蹤板塊（v0.8，規則見 rules.md「世界大勢二級分頁與長期追蹤」）：
+  # 預設 7 天刪除；只有助理建議、使用者確認後才改長期、單開分頁；
+  # 長期門檻是影響未來至少 10 年以上；長期板塊放到事件結束才收回刪除。
+  # 公司按母公司／董事分組：GPT=OpenAI、Claude=Anthropic、Google=Alphabet、
+  # Facebook=Meta、微軟、馬斯克（Grok/xAI、SpaceX、Tesla、X）。
+  long_term:
+    enabled: true
+    default_days: 7
+    suggest_then_confirm: true
+    threshold_years: 10
+    delete_when_event_ends: true
+    subjects:
+      - "GPT"
+      - "Claude"
+      - "Google"
+      - "Facebook"
+      - "Grok"
+      - "馬斯克"
+      - "微軟"
+      - "美伊戰爭"
 
 # ================= GitHub 歸檔 =================
 # 只有 GitHub 模式適用；Muse 資料夾模式的資料本來就在 Muse 資料夾，
@@ -400,6 +470,19 @@ github:
   push_private_notes: false
   # 根目錄的系統紀錄文檔：分頁改名時記一筆（日期、舊名 → 新名），每天更新也記一筆（日期、幾份文檔、幾則）
   system_log: "系統紀錄.md"
+  # GitHub 推送範圍（v0.8，2026-12-11 收窄）：只推 AI 資訊分頁的紀錄；
+  # 其他分頁（AI 影音、生活、世界大勢、搞笑、其他）不推上 GitHub，只留在網頁資料庫與本地。
+  # 分頁改名同步 GitHub 資料夾也只限 AI 資訊。
+  push_scope:
+    only_ai_info: true
+    pushed_tabs:
+      - "AI資訊"
+    not_pushed_tabs:
+      - "AI影音"
+      - "生活"
+      - "世界大勢"
+      - "搞笑"
+      - "其他"
 
 # ================= 隱私標籤 =================
 # 會觸碰到隱私、安全的內容，在該則前面加 `🔒 隱私` 標籤，方便快速識別、上傳前快速消除。
